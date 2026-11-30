@@ -5,9 +5,9 @@ Click any **itch.io** link below to play instantly in your browser with no insta
 
 ## 🕹️ Play Now (itch.io)
 
-- 🐱 **[CHONK TRAIN](https://itch.io)** — Squish your chonky cat into a packed train in this one-button arcade game!
-- 🏎️ **[SKY DRIFT BOSS](https://itch.io)** — High-speed sky drifting arcade racer.
-- 🏹 **[SHERWOOD QUAKE](https://itch.io)** — Fast-paced retro action shooter.
+- 🐱 **[CHONK TRAIN](https://yeolook92.itch.io/chonk-train)** — Squish your chonky cat into a packed train in this one-button arcade game!
+- 🏎️ **[SKY DRIFT BOSS](https://yeolook92.itch.io/sky-drift-boss)** — High-speed sky drifting arcade racer.
+- 🏹 **[SHERWOOD QUAKE](https://yeolook92.itch.io/sherwood-quake)** — Fast-paced retro action shooter.
 
 ---
 
