@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f4b77a">
+  <title>바람이 머무는 섬</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game">
+    <div id="scene"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="바람이 머무는 섬">바람이 머무는 섬 <span>ISLAND JOURNAL</span></a>
+      <div class="top-actions">
+        <button id="map-open" class="glass-button" type="button" aria-label="섬 지도 열기">지도</button>
+        <button id="help-open" class="glass-button help-button" type="button" aria-label="게임 도움말">? 도움말</button>
+        <button id="quality-toggle" class="glass-button" type="button" aria-label="렌더링 품질 전환">SMOOTH</button>
+        <button id="sound-toggle" class="glass-button" type="button" aria-label="소리 켜기">♫ 소리 켜기</button>
+      </div>
+    </header>
+    <section class="hud" aria-label="탐험 정보">
+      <div class="hud-card feather-card">
+        <span class="eyebrow">GOLDEN FEATHERS</span>
+        <div id="feather-count" class="feather-count">✦ <strong>2</strong> <span>/ 12</span></div>
+        <div id="feather-pips" class="feather-pips"></div>
+      </div>
+      <div class="hud-card coin-card">
+        <span class="eyebrow">COINS · 부탁</span>
+        <div class="coin-line">🪙 <strong id="coin-count">0</strong><span>· 완료 <b id="quest-count">0/30</b></span></div>
+      </div>
+      <div class="hud-card objective-card">
+        <span class="eyebrow">MAIN JOURNEY</span>
+        <strong id="objective">매의 봉우리 정상으로</strong>
+        <span id="region">해변 · 이른 아침</span>
+      </div>
+      <div class="hud-card weather-card">
+        <span class="weather-icon">☀</span>
+        <div><span class="eyebrow">섬의 시각</span><strong id="clock">08:10</strong></div>
+      </div>
+    </section>
+    <section class="route-guide" aria-label="목표 방향">
+      <div class="route-arrow-wrap"><span id="route-arrow">▲</span></div>
+      <div class="route-copy">
+        <span class="eyebrow">다음 목적지</span>
+        <strong id="route-distance">매의 봉우리 · -- m</strong>
+        <small id="route-tip">금빛 빛기둥 방향으로 걸어가 보세요</small>
+      </div>
+      <button id="journal-open" type="button" aria-label="탐험 일지 열기">일지</button>
+      <button id="help-route" type="button" aria-label="조작 도움말">?</button>
+    </section>
+    <div id="fade" class="fade"></div>
+    <div id="prompt" class="prompt" aria-live="polite"></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <aside id="dialogue" class="dialogue hidden" aria-live="polite">
+      <div class="speaker-row"><span id="speaker-avatar">🐦</span><strong id="speaker">섬 친구</strong><span id="dialogue-tag">대화</span></div>
+      <p id="dialogue-text"></p>
+      <div id="dialogue-choices" class="dialogue-choices"></div>
+      <div class="dialogue-hint">선택하려면 클릭 또는 Enter · 닫으려면 Esc</div>
+    </aside>
+    <section id="help-panel" class="modal-layer hidden" aria-label="게임 도움말">
+      <div class="guide-card">
+        <button id="help-close" class="modal-close" type="button" aria-label="닫기">×</button>
+        <span class="eyebrow">ISLAND FIELD GUIDE</span>
+        <h2>어디로 가면 되나요?</h2>
+        <p>목표는 북쪽 끝 <b>빙하봉우리 섬</b>의 정상이에요. 부두에서 <b>E</b>(또는 <b>M</b>)로 지도를 열어 배를 타거나, 바다를 헤엄쳐 섬을 건널 수 있어요. 정상의 <b>금빛 빛기둥</b> 아래 빛나는 고리에 착지하면 이야기가 마무리됩니다.</p>
+        <div class="guide-controls">
+          <div><kbd>W A S D</kbd><span>걷기 · 방향 전환</span></div>
+          <div><kbd>SPACE</kbd><span>점프 · 공중에서 한 번 더 날기</span></div>
+          <div><kbd>SHIFT</kbd><span>누르고 있는 동안 활강</span></div>
+          <div><kbd>X</kbd><span>급강하 · 절벽·설산의 상승기류에선 활강하면 위로 떠올라요</span></div>
+          <div><kbd>E</kbd><span>줍기 · 대화 · 문 · 부두 · 망원경</span></div>
+          <div><kbd>M</kbd><span>섬 지도 · 배 타고 이동</span></div>
+          <div><kbd>J</kbd><span>탐험 일지</span></div>
+          <div><kbd>마우스 드래그</kbd><span>시점 회전</span></div>
+        </div>
+        <p class="guide-note">깃털은 점프와 절벽 오르기에 쓰이고, 땅에 닿으면 다시 차올라요. 친구들의 부탁과 보물은 선택 탐험이에요.</p>
+        <button id="journal-from-help" class="primary-button" type="button">탐험 일지 보기</button>
+      </div>
+    </section>
+    <section id="journal-panel" class="modal-layer hidden" aria-label="탐험 일지">
+      <div class="guide-card journal-card">
+        <button id="journal-close" class="modal-close" type="button" aria-label="닫기">×</button>
+        <span class="eyebrow">CLAIRE'S JOURNAL</span>
+        <h2>섬에서 만난 이야기</h2>
+        <p>정상에 오르는 길은 언제든 계속할 수 있어요. 아래 부탁은 모두 선택 사항이에요.</p>
+        <div id="journal-quests" class="journal-quests"></div>
+        <button id="journal-done" class="primary-button" type="button">계속 산책하기</button>
+      </div>
+    </section>
+    <section id="map-panel" class="modal-layer hidden" aria-label="섬 군도 지도">
+      <div class="guide-card map-card">
+        <button id="map-close" class="modal-close" type="button" aria-label="닫기">×</button>
+        <span class="eyebrow">THE WIDE BLUE ARCHIPELAGO</span>
+        <h2>바람길 지도</h2>
+        <p>부두에서 배를 타고 가고 싶은 섬을 골라보세요. 각 섬에는 친구의 부탁과 작은 활동이 기다려요.</p>
+        <div id="world-map-list" class="world-map-list"></div>
+      </div>
+    </section>
+    <aside id="lookout-overlay" class="lookout-overlay hidden" aria-live="polite">
+      <div><span class="eyebrow">OLD LOOKOUT</span><strong>바람을 멀리 바라보는 시간</strong></div>
+      <span id="lookout-target">—</span>
+      <span class="lookout-keys">Space 다음 섬 · WASD/드래그 둘러보기 · 휠 확대</span>
+      <button id="lookout-next" type="button">다음 섬</button>
+      <button id="lookout-exit" type="button">E / Esc 나가기</button>
+    </aside>
+    <section id="ending" class="ending hidden">
+      <div class="ending-card">
+        <span class="ending-sparkle">✦</span>
+        <p class="eyebrow">HAWK PEAK · 1,234 M</p>
+        <h1>잘 왔어, 클레어.</h1>
+        <p>바람은 늘 여기 있었어.<br>이제 네가 어디로 날아갈지 정하면 돼.</p>
+        <button id="ending-close" class="primary-button" type="button">풍경을 조금 더 바라보기</button>
+      </div>
+    </section>
+    <nav class="touch-controls" aria-label="모바일 조작">
+      <div class="stick-wrap"><div id="joystick" class="joystick"><span></span></div><small>이동</small></div>
+      <div class="touch-actions">
+        <button id="touch-action" class="action-button" type="button">E<br><small>행동</small></button>
+        <button id="touch-glide" class="action-button glide-button" type="button">✦<br><small>활강</small></button>
+        <button id="touch-jump" class="action-button jump-button" type="button">↑<br><small>점프</small></button>
+      </div>
+    </nav>
+    <footer class="controls-hint"><span>WASD</span> 이동 <i>·</i> <span>SPACE</span> 점프 / 날개짓 <i>·</i> <span>SHIFT</span> 활강 <i>·</i> <span>X</span> 급강하 <i>·</i> <span>E</span> 행동 <i>·</i> <span>M</span> 지도 <i>·</i> <span>?</span> 도움말</footer>
+    <div id="start-screen" class="start-screen">
+      <div class="start-card">
+        <span class="start-mark">✦</span>
+        <p class="eyebrow">A LITTLE ISLAND, A BIG SKY</p>
+        <h1>바람이 머무는 섬</h1>
+        <p class="start-copy"><b>목표: 배를 타고 빙하봉우리 섬으로 가 금빛 빛기둥 아래 정상에 오르기.</b><br>30개 섬을 산책하고 친구들의 부탁을 들어주는 건 선택이에요.</p>
+        <div class="start-controls"><kbd>WASD</kbd> 걷기 <kbd>SPACE</kbd> 점프 <kbd>SHIFT</kbd> 활강</div>
+        <button id="start-button" class="primary-button" type="button">탐험 시작하기 <span>→</span></button>
+        <small>언제든 ? 도움말에서 조작법을 다시 볼 수 있어요</small>
+      </div>
+      <span class="start-caption">조용한 모험이 기다리고 있어요</span>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./regions.js"></script>
+  <script src="./world.js"></script>
+  <script src="./player.js"></script>
+  <script src="./quests.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

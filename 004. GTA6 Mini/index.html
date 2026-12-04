@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LEONIDA NIGHTS // Vice City 3D — v9</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100vw; height: 100vh; overflow: hidden; background: #0a0520; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; touch-action: none; color: #fff; }
+    canvas#gameCanvas { display: block; width: 100%; height: 100%; transition: filter 1.4s ease; }
+    .bottom-left, #minimap { display: none !important; }
+    canvas#gameCanvas.gray { filter: grayscale(1) contrast(1.1); }
+
+    /* ===== HUD ===== */
+    #hud { position: absolute; inset: 0; pointer-events: none; padding: 16px; }
+    .top-right { position: absolute; top: 16px; right: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .wanted-stars { font-size: 23px; letter-spacing: 4px; text-shadow: 0 0 10px rgba(0,240,255,0.8), 2px 2px 0 #000; }
+    .star-on { color: #00f0ff; } .star-off { color: rgba(255,255,255,0.22); }
+    .kill-counter { display: flex; gap: 10px; font-size: 12px; color: #e2e8f0; text-shadow: 1px 1px 2px #000; }
+    .kill-counter b { color: #ffbe0b; }
+    .bars-box { width: 180px; background: rgba(15,10,30,0.72); border: 1px solid rgba(255,42,133,0.5); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .bar-label { font-size: 10px; color: #aaa; margin-bottom: -3px; }
+    .bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.14); border-radius: 4px; overflow: hidden; }
+    #hpBar    { width: 100%; height: 100%; background: linear-gradient(90deg, #ff2a85, #ff7b54); transition: width 0.15s; }
+    #armorBar { width: 50%;  height: 100%; background: linear-gradient(90deg, #00f0ff, #3b82f6); transition: width 0.15s; }
+    .weapon-hud { font-size: 13px; color: #ffbe0b; font-weight: 700; text-shadow: 1px 1px 0 #000; }
+    #timeDisplay { font-size: 15px; color: #aad4ff; font-family: monospace; }
+
+    /* Minimap */
+    .bottom-left { position: absolute; bottom: 16px; left: 16px; width: 148px; height: 148px; border-radius: 12px; border: 3px solid #ff2a85; box-shadow: 0 0 14px rgba(255,42,133,0.6); overflow: hidden; background: rgba(12,8,24,0.88); }
+    #minimap { width: 100%; height: 100%; display: block; }
+
+    /* Hint */
+    #hint { position: absolute; top: 16px; left: 16px; background: rgba(15,10,30,0.72); border-left: 3px solid #00f0ff; padding: 8px 12px; font-size: 12px; line-height: 1.6; color: #e2e8f0; border-radius: 0 6px 6px 0; }
+
+    /* Prompt */
+    #prompt { position: absolute; left: 50%; bottom: 26%; transform: translateX(-50%); padding: 7px 18px; border-radius: 28px; font-weight: 800; font-size: 15px; background: rgba(15,10,30,0.82); border: 2px solid #00f0ff; color: #00f0ff; box-shadow: 0 0 14px rgba(0,240,255,0.5); }
+
+    /* Damage flash */
+    #dmgFlash { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: radial-gradient(circle at center, rgba(239,68,68,0) 40%, rgba(239,68,68,0.75) 100%); }
+    #dmgFlash.on { opacity: 1; transition: none; }
+
+    /* Toast */
+    .toast-box { position: absolute; top: 80px; right: 16px; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; border: 1px solid #444; background: rgba(10,5,30,0.9); pointer-events: none; }
+    .toast-warn { border-color: #ef4444; color: #ef4444; }
+    .toast-mission { border-color: #ffbe0b; color: #ffbe0b; }
+    .toast-info { border-color: #00f0ff; color: #00f0ff; }
+
+    /* Subtitle */
+    #subtitleBox { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 7px 20px; border-radius: 6px; font-size: 16px; font-weight: 700; color: #fff; pointer-events: none; }
+
+    /* Zone title */
+    #zoneTitle { position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: 900; letter-spacing: 3px; color: #fff; text-shadow: 2px 2px 0 #000, 0 0 20px rgba(0,240,255,0.6); pointer-events: none; }
+
+    /* Letterbox */
+    #letterbox { position: absolute; inset: 0; pointer-events: none; }
+    #letterbox::before, #letterbox::after { content: ''; position: absolute; left: 0; right: 0; height: 60px; background: #000; }
+    #letterbox::before { top: 0; } #letterbox::after { bottom: 0; }
+
+    /* Full Map */
+    #fullMap { position: absolute; inset: 0; background: rgba(5,3,15,0.95); display: flex; align-items: center; justify-content: center; z-index: 15; pointer-events: auto; }
+    #fullMapCanvas { width: 80vmin; height: 80vmin; border: 2px solid #ff2a85; border-radius: 8px; }
+
+    /* Phone UI */
+    #phoneUI { position: absolute; bottom: 24%; right: 24px; width: 220px; background: rgba(10,5,30,0.95); border: 2px solid #00f0ff; border-radius: 10px; padding: 12px; pointer-events: none; }
+    #phoneContact { font-size: 13px; color: #00f0ff; font-weight: 700; }
+    #phoneMsg { font-size: 12px; color: #ccc; margin-top: 6px; line-height: 1.4; }
+
+    /* Pause Menu */
+    #pauseMenu { position: absolute; inset: 0; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 18; pointer-events: auto; }
+    #pauseMenu h2 { font-size: 32px; color: #00f0ff; letter-spacing: 4px; }
+    .pause-btn { padding: 10px 36px; font-size: 17px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #ff2a85, #8338ec); border: none; border-radius: 40px; cursor: pointer; }
+    .pause-btn:active { transform: scale(0.95); }
+
+    /* Overlays */
+    .overlay { position: absolute; inset: 0; z-index: 20; background: radial-gradient(circle at center, rgba(44,22,84,0.9), rgba(10,5,20,0.97)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+    .hidden { display: none !important; }
+    .title-logo { font-size: clamp(36px, 8vw, 72px); font-weight: 900; font-style: italic; background: linear-gradient(180deg, #ffbe0b, #ff2a85, #8338ec); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px rgba(255,42,133,0.6)); margin-bottom: 8px; }
+    .sub-logo { font-size: 15px; letter-spacing: 4px; color: #00f0ff; margin-bottom: 28px; font-weight: 700; }
+    .btn-neon { padding: 13px 44px; font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #fff; background: linear-gradient(90deg, #ff2a85, #ff7b54); border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 0 25px rgba(255,42,133,0.8); }
+    .btn-neon:active { transform: scale(0.95); }
+    #errBox { margin-top: 16px; max-width: 460px; color: #fca5a5; font-size: 14px; line-height: 1.5; }
+    #wastedScreen { background: rgba(0,0,0,0.65); animation: wastedIn 1.6s ease-out; }
+    #bustedScreen  { background: rgba(10,20,80,0.75); animation: wastedIn 1.6s ease-out; }
+    @keyframes wastedIn { from { opacity: 0; } to { opacity: 1; } }
+    .wasted-text { font-size: clamp(50px, 12vw, 110px); font-weight: 900; color: #ef4444; letter-spacing: 6px; text-shadow: 0 0 30px #000, 4px 4px 0 #450a0a; margin-bottom: 22px; }
+    .busted-text  { font-size: clamp(50px, 12vw, 110px); font-weight: 900; color: #3b82f6; letter-spacing: 6px; text-shadow: 0 0 30px #000, 4px 4px 0 #0a1545; margin-bottom: 22px; }
+
+    /* Mobile touch */
+    #touchControls { display: none; position: absolute; inset: 0; pointer-events: none; }
+    #joyZone { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: max(16px, env(safe-area-inset-left)); width: 132px; height: 132px; pointer-events: auto; touch-action: none; }
+    #joyBase { width: 100%; height: 100%; border-radius: 50%; border: 2px solid rgba(0,240,255,0.5); background: rgba(0,240,255,0.1); position: relative; }
+    #joyStick { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,42,133,0.8); position: absolute; top: 43px; left: 43px; box-shadow: 0 0 10px #ff2a85; }
+    .action-btns { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); display: grid; grid-template-columns: repeat(2, minmax(58px, 68px)); gap: 8px; pointer-events: auto; }
+    .t-btn { width: 64px; height: 58px; border-radius: 18px; border: 2px solid rgba(255,255,255,0.9); background: rgba(27,38,67,0.82); color: #fff; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 9px rgba(0,0,0,0.55); touch-action: manipulation; padding: 4px; }
+    .t-btn:active { transform: scale(0.92); background: #00f0ff; color: #000; }
+    .radio-bar { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(10,5,30,0.8); border: 1px solid #8338ec; border-radius: 20px; padding: 4px 14px; font-size: 12px; color: #8338ec; pointer-events: auto; cursor: pointer; }
+    @media (max-width: 700px), (pointer: coarse) {
+      #hud { padding: max(8px, env(safe-area-inset-top)) 8px 8px; }
+      .top-right { top: max(8px, env(safe-area-inset-top)); right: 8px; gap: 4px; }
+      .wanted-stars { font-size: 17px; letter-spacing: 2px; }
+      .kill-counter { gap: 6px; font-size: 10px; }
+      .bars-box { width: min(138px, 38vw); padding: 4px; gap: 3px; }
+      .bar-bg { height: 7px; }
+      .weapon-hud { font-size: 11px; }
+      #timeDisplay { font-size: 12px; }
+      #hint { display: none; }
+      .radio-bar { top: max(54px, calc(env(safe-area-inset-top) + 46px)); left: 8px; max-width: none; transform: none; font-size: 10px; padding: 5px 9px; white-space: nowrap; }
+      .toast-box { top: 72px; right: 8px; max-width: 48vw; font-size: 12px; }
+      #prompt { bottom: 38%; max-width: 80vw; text-align: center; font-size: 13px; }
+      #subtitleBox { bottom: 30%; max-width: 85vw; font-size: 13px; text-align: center; }
+      #zoneTitle { bottom: 38%; font-size: 16px; letter-spacing: 1px; }
+      .action-btns { right: max(10px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); gap: 7px; }
+      .t-btn { min-height: 56px; font-size: 11px; }
+      #fullMapCanvas { width: 92vmin; height: 92vmin; }
+    }
+    @media (max-height: 480px) and (pointer: coarse) {
+      #joyZone { width: 108px; height: 108px; }
+      #joyStick { top: 31px; left: 31px; }
+      .action-btns { grid-template-columns: repeat(2, 58px); gap: 5px; }
+      .t-btn { width: 58px; height: 50px; font-size: 10px; border-radius: 14px; }
+    }
+    @media (max-width: 380px) {
+      #joyZone { width: 112px; height: 112px; }
+      #joyStick { top: 33px; left: 33px; }
+      .action-btns { right: 8px; grid-template-columns: repeat(2, 54px); gap: 4px; }
+      .t-btn { width: 54px; height: 48px; font-size: 9px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="hint">
+      <b>WASD / 방향키</b>: 이동·운전<br>
+      <b>G</b>: 탑승·하차 | <b>F / 클릭</b>: 사격<br>
+      <b>SPACE</b>: 점프/핸드브레이크 | <b>Shift</b>: 달리기<br>
+      <b>Q / E</b>: 이전/다음 무기 | <b>ESC</b>: 일시정지
+    </div>
+    <div class="top-right">
+      <div id="wantedStars" class="wanted-stars"><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span></div>
+      <div class="kill-counter"><span>차량 폭파 <b id="vehicleKillCount">0</b></span><span>인간 처치 <b id="humanKillCount">0</b></span></div>
+      <div id="timeDisplay">18:00</div>
+      <div class="bars-box">
+        <div class="bar-label">HP</div>
+        <div class="bar-bg"><div id="hpBar"></div></div>
+        <div class="bar-label">방탄</div>
+        <div class="bar-bg"><div id="armorBar"></div></div>
+      </div>
+      <div class="weapon-hud"><span id="weaponInfo">권총</span> <span id="ammoInfo" style="color:#aaa"></span></div>
+    </div>
+    <div class="bottom-left"><canvas id="minimap" width="148" height="148"></canvas></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toastMsg" class="toast-box hidden"></div>
+    <div id="subtitleBox" class="hidden"></div>
+    <div id="zoneTitle" class="hidden"></div>
+    <div class="radio-bar" id="radioBar" onclick="Game.Audio&&Game.Audio.setRadio((Game.Audio._radioChannel+1)%5)">📻 채널 전환</div>
+    <div id="touchControls">
+      <div id="joyZone"><div id="joyBase"><div id="joyStick"></div></div></div>
+      <div class="action-btns">
+        <button class="t-btn" id="btnEnter">탑승</button>
+        <button class="t-btn" id="btnShoot">사격</button>
+        <button class="t-btn" id="btnWeaponPrev">Q 이전</button>
+        <button class="t-btn" id="btnWeaponNext">E 다음</button>
+        <button class="t-btn" id="btnSprint">달리기</button>
+        <button class="t-btn" id="btnBrake">브레이크</button>
+        <button class="t-btn" id="btnMap">지도</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dmgFlash"></div>
+  <div id="letterbox" class="hidden"></div>
+
+  <!-- Full Map -->
+  <div id="fullMap" class="hidden" onclick="Game.UI&&Game.UI.openMap()">
+    <canvas id="fullMapCanvas" width="600" height="600"></canvas>
+  </div>
+
+  <!-- Phone UI -->
+  <div id="phoneUI" class="hidden">
+    <div id="phoneContact"></div>
+    <div id="phoneMsg"></div>
+  </div>
+
+  <!-- Pause Menu -->
+  <div id="pauseMenu" class="hidden">
+    <h2>PAUSED</h2>
+    <button class="pause-btn" onclick="Game.UI&&Game.UI.showPause()">계속하기</button>
+    <button class="pause-btn" onclick="if(Game.Save)Game.Save.save();Game.UI&&Game.UI.toast('저장 완료!','info')">저장</button>
+    <button class="pause-btn" onclick="location.reload()">처음으로</button>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="overlay">
+    <div class="title-logo">LEONIDA NIGHTS</div>
+    <div class="sub-logo">VICE CITY OPEN WORLD 3D — v9</div>
+    <button id="startBtn" class="btn-neon">PLAY GAME</button>
+    <div id="errBox"></div>
+  </div>
+
+  <!-- WASTED -->
+  <div id="wastedScreen" class="overlay hidden">
+    <div class="wasted-text">WASTED</div>
+    <button id="restartBtn" class="btn-neon">RESPAWN</button>
+  </div>
+
+  <!-- BUSTED -->
+  <div id="bustedScreen" class="overlay hidden">
+    <div class="busted-text">BUSTED</div>
+    <button id="restartBtnB" class="btn-neon">다시하기</button>
+  </div>
+
+  <!-- Three.js (r159 — last version with three.min.js) -->
+  <script src="https://unpkg.com/three@0.159.0/build/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Load order: core → audio → world → city → fx → weapons → player → npc → vehicle → police → missions → ui → qa -->
+  <script src="core.js"></script>
+  <script src="audio.js"></script>
+  <script src="world.js"></script>
+  <script src="city.js"></script>
+  <script src="fx.js"></script>
+  <script src="weapons.js"></script>
+  <script src="player.js"></script>
+  <script src="npc.js"></script>
+  <script src="vehicle.js"></script>
+  <script src="police.js"></script>
+  <script src="missions.js"></script>
+  <script src="ui.js"></script>
+  <script src="qa.js"></script>
+
+  <script>
+    window.Game = window.Game || {};
+
+    /* ===== Config ===== */
+    Game.Config = {
+      quality: 'med', drawDistance: 300, maxPeds: 20, maxTraffic: 12,
+      sensitivity: 1.0,
+      volume: { master: 0.85, sfx: 1, radio: 0.6 }
+    };
+
+    /* ===== State ===== */
+    Game.State = {
+      hp: 50, maxHp: 50, armor: 25, kills: { vehicles: 0, humans: 0 },
+      wanted: 0, wantedTimer: 0, heat: 0, policeDefeats: 0, insideBuilding: false,
+      inVehicle: null, isGameOver: false, started: false, paused: false,
+      failType: null,
+      weapon: 'pistol',
+      ammo: { pistol_clip: 120, pistol: 360 },
+      stats: { driving: 0, shooting: 0, health: 50, stamina: 50 },
+      time: { hour: 18, speed: 864 },  // 밤 주기 약 30초
+      weather: { type: 'clear', intensity: 0 },
+      zone: 'Unknown', missionId: null
+    };
+
+    Game.Events.on('kill', data => {
+      if (data && data.by === 'player') Game.State.kills.humans++;
+    });
+    Game.Events.on('vehicleWrecked', data => {
+      if (data && data.byPlayer) Game.State.kills.vehicles++;
+    });
+
+    /* ===== Save ===== */
+    Game.Save = {
+      data: {},
+      load() {
+        try {
+          const d = localStorage.getItem('leonida_v8');
+          if (d) {
+            const saved = JSON.parse(d);
+            if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+              this.data = { ammo: saved.ammo, stats: saved.stats, unlocks: saved.unlocks };
+            }
+          }
+        } catch(e) {}
+        return this.data;
+      },
+      save() {
+        try {
+          this.data.ammo = Game.State.ammo;
+          this.data.stats = Game.State.stats;
+          localStorage.setItem('leonida_v8', JSON.stringify(this.data));
+        } catch(e) {}
+      }
+    };
+    Game.Save.load();
+    if (Game.Save.data.ammo) Game.State.ammo = Game.Save.data.ammo;
+
+    /* ===== Input ===== */
+    Game.Input = {
+      forward: 0, right: 0, lookX: 0, lookY: 0,
+      shoot: false, aim: false, space: false, sprint: false,
+      enterPressed: false, weaponNext: false, weaponPrev: false,
+      radioNext: false, mapToggle: false, pausePressed: false, elevatorKey: false,
+      keys: {}, mouseShoot: false, touchShoot: false, touchBrake: false,
+      joyX: 0, joyY: 0, joyActive: false, touchMode: false, _touchBound: false,
+      neutral: { forward:0, right:0, shoot:false, space:false, sprint:false, weaponNext:false, weaponPrev:false, mapToggle:false, pausePressed:false, consumeEnter(){return false;} },
+
+      init() {
+        window.addEventListener('keydown', e => {
+          if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+          if (e.code === 'KeyG' && !e.repeat) this.enterPressed = true;
+          if (e.code === 'KeyQ' && !e.repeat) this.weaponPrev = true;
+          if (e.code === 'KeyE' && !e.repeat) this.weaponNext = true;
+          if (e.code === 'KeyM' && !e.repeat) this.mapToggle = true;
+          if (e.code === 'Escape' && !e.repeat) { if (Game.UI) Game.UI.showPause(); }
+          if (e.code === 'KeyR' && !e.repeat) this.elevatorKey = true;
+          this.keys[e.code] = true;
+        });
+        window.addEventListener('keyup', e => {
+          this.keys[e.code] = false;
+        });
+        window.addEventListener('blur', () => { this.keys = {}; this.mouseShoot = false; });
+        window.addEventListener('contextmenu', e => e.preventDefault());
+        window.addEventListener('mousedown', e => {
+          const target = e.target;
+          if (target && target.closest && target.closest('.t-btn, button, #pauseMenu, #fullMap, .radio-bar')) return;
+          if (Game.State.started && !Game.State.isGameOver && e.button === 0) this.mouseShoot = true;
+        });
+        window.addEventListener('mouseup',   () => { this.mouseShoot = false; });
+        window.addEventListener('mousemove', e => { this.lookX = e.movementX || 0; this.lookY = e.movementY || 0; });
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) this.enableTouch();
+        window.addEventListener('touchstart', () => this.enableTouch(), { passive: true });
+        const canvas = document.getElementById('gameCanvas');
+        let lookId = null, lastLookX = 0;
+        canvas.addEventListener('touchstart', e => {
+          if (lookId !== null) return;
+          const touch = Array.from(e.changedTouches).find(t => t.clientX > window.innerWidth * 0.4);
+          if (!touch) return;
+          lookId = touch.identifier;
+          lastLookX = touch.clientX;
+        }, { passive: true });
+        canvas.addEventListener('touchmove', e => {
+          if (lookId === null) return;
+          for (const touch of e.changedTouches) {
+            if (touch.identifier !== lookId) continue;
+            if (Game.Player) Game.Player.rotY -= (touch.clientX - lastLookX) * 0.008;
+            lastLookX = touch.clientX;
+            e.preventDefault();
+          }
+        }, { passive: false });
+        const endLook = e => {
+          for (const touch of e.changedTouches) if (touch.identifier === lookId) lookId = null;
+        };
+        canvas.addEventListener('touchend', endLook);
+        canvas.addEventListener('touchcancel', endLook);
+      },
+
+      enableTouch() {
+        if (this.touchMode) return;
+        this.touchMode = true;
+        document.getElementById('touchControls').style.display = 'block';
+        document.getElementById('hint').style.display = 'none';
+        if (!this._touchBound) { this._touchBound = true; this.initTouch(); }
+      },
+
+      initTouch() {
+        const zone = document.getElementById('joyZone'), stick = document.getElementById('joyStick');
+        let activeId = null, sx = 0, sy = 0;
+        zone.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; activeId = t.identifier; const r = zone.getBoundingClientRect(); sx = r.left + r.width/2; sy = r.top + r.height/2; this.joyActive = true; }, {passive:false});
+        zone.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) { if (t.identifier !== activeId) continue; const dx = t.clientX-sx, dy = t.clientY-sy; const dist = Math.min(38, Math.hypot(dx,dy)), ang = Math.atan2(dy,dx); stick.style.transform = 'translate('+Math.cos(ang)*dist+'px,'+Math.sin(ang)*dist+'px)'; this.joyX = Math.cos(ang)*dist/38; this.joyY = -Math.sin(ang)*dist/38; } }, {passive:false});
+        const resetJoy = e => { for (const t of e.changedTouches) { if (t.identifier !== activeId) continue; activeId=null; stick.style.transform='translate(0,0)'; this.joyX=0; this.joyY=0; this.joyActive=false; } };
+        zone.addEventListener('touchend', resetJoy); zone.addEventListener('touchcancel', resetJoy);
+        const bindBtn = (id, dn, up) => { const el = document.getElementById(id); if (!el) return; el.addEventListener('touchstart', e=>{e.preventDefault();dn();},{passive:false}); el.addEventListener('touchend', e=>{e.preventDefault();if(up)up();},{passive:false}); el.addEventListener('touchcancel',()=>{if(up)up();}); };
+        bindBtn('btnEnter',  ()=>{ this.enterPressed=true; });
+        bindBtn('btnShoot',  ()=>{ this.touchShoot=true; }, ()=>{ this.touchShoot=false; });
+        bindBtn('btnWeaponPrev', ()=>{ this.weaponPrev=true; });
+        bindBtn('btnWeaponNext', ()=>{ this.weaponNext=true; });
+        bindBtn('btnSprint', ()=>{ this.keys.ShiftLeft=true; }, ()=>{ this.keys.ShiftLeft=false; });
+        bindBtn('btnBrake',  ()=>{ this.touchBrake=true; }, ()=>{ this.touchBrake=false; });
+        bindBtn('btnMap',    ()=>{ if(Game.UI)Game.UI.openMap(); });
+      },
+
+      poll() {
+        const k = this.keys;
+        const kf = ((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0);
+        const kr = ((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0);
+        if (this.joyActive) { this.forward=this.joyY; this.right=this.joyX; }
+        else { this.forward=kf; this.right=kr; }
+        this.space  = !!k.Space || this.touchBrake;
+        this.sprint = !!(k.ShiftLeft || k.ShiftRight);
+        this.shoot  = !!k.KeyF || this.mouseShoot || this.touchShoot;
+        this.aim    = !!k.Mouse2;
+      },
+
+      reset() { this.keys={}; this.mouseShoot=false; this.touchShoot=false; this.touchBrake=false; this.enterPressed=false; this.forward=0; this.right=0; this.shoot=false; this.space=false; this.sprint=false; this.weaponNext=false; this.weaponPrev=false; this.mapToggle=false; this.pausePressed=false; this.elevatorKey=false; },
+
+      consumeEnter() { const v=this.enterPressed; this.enterPressed=false; return v; },
+      consumeKey(code) { const v=!!this.keys[code]; this.keys[code]=false; return v; }
+    };
+
+    // ===== Bootstrap =====
+    (function bootstrap() {
+      Game.Input.init();
+      let lastTime = performance.now(), timeScale = 1;
+
+      function showError(msg) { document.getElementById('errBox').textContent = msg; document.getElementById('startScreen').classList.remove('hidden'); }
+
+      function startGame() {
+        if (typeof THREE === 'undefined') { showError('Three.js를 불러오지 못했습니다. 인터넷 연결을 확인하세요.'); return; }
+        try {
+          document.getElementById('errBox').textContent = '';
+          document.getElementById('startScreen').classList.add('hidden');
+          document.getElementById('wastedScreen').classList.add('hidden');
+          document.getElementById('bustedScreen').classList.add('hidden');
+          Game.Input.reset();
+          Object.assign(Game.State, { hp:50, maxHp:50, armor:25, kills:{vehicles:0,humans:0}, wanted:0, wantedTimer:0, policeDefeats:0, inVehicle:null, isGameOver:false, failType:null, paused:false, insideBuilding:false, stamina:100 });
+          timeScale = 1;
+
+          if (Game.Audio) Game.Audio.init();
+          Game.World.init();
+          // City is built by city.js IIFE after world init
+          setTimeout(() => {
+            if (Game.FX)       { /* already stateless */ }
+            if (Game.Weapons)  {
+              Game.Weapons.current = 'pistol';
+              Game.Weapons._projectiles = [];
+              for (const tracer of Game.Weapons._tracers || []) Game.Pool.dispose(tracer.mesh);
+              Game.Weapons._tracers = [];
+            }
+            if (Game.Player)   Game.Player.init();
+            if (Game.NPC)      Game.NPC.init();
+            if (Game.Vehicle)  Game.Vehicle.init();
+            if (Game.Police)   Game.Police.init();
+            if (Game.Missions) Game.Missions.init();
+            if (Game.UI)       Game.UI.init();
+            if (Game.QA)       Game.QA.init();
+            Game.State.started = true;
+          }, 80);
+        } catch(err) { console.error(err); Game.State.started = false; showError('게임 초기화 오류: ' + err.message); }
+      }
+
+      document.getElementById('startBtn').addEventListener('click', startGame);
+      document.getElementById('restartBtn').addEventListener('click', startGame);
+      document.getElementById('restartBtnB').addEventListener('click', startGame);
+
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const raw = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (!Game.State.started || Game.State.paused) return;
+
+        const targetScale = Game.State.isGameOver ? 0.25 : 1;
+        timeScale += (targetScale - timeScale) * Math.min(1, raw * 4);
+        const dt = raw * timeScale;
+
+        Game.Input.poll();
+        const inp = Game.State.isGameOver ? Game.Input.neutral : Game.Input;
+
+        // Consume one-frame flags
+        if (inp.mapToggle) { if (Game.UI) Game.UI.openMap(); inp.mapToggle = false; }
+
+        const safe = (name, fn) => { try { fn(dt); } catch(e) { if (!Game._errLog) Game._errLog = {}; if (!Game._errLog[name]) { Game._errLog[name]=true; console.error('[Module]',name,e); } } };
+
+        safe('Vehicle',  () => Game.Vehicle  && Game.Vehicle.update(dt, inp));
+        safe('Player',   () => Game.Player   && Game.Player.update(dt, inp));
+        safe('NPC',      () => Game.NPC      && Game.NPC.update(dt));
+        safe('Police',   () => Game.Police   && Game.Police.update(dt));
+        safe('Missions', () => Game.Missions && Game.Missions.update(dt));
+        safe('FX',       () => Game.FX       && Game.FX.update(dt));
+        safe('Audio',    () => Game.Audio    && Game.Audio.update(dt));
+        safe('World',    () => Game.World    && Game.World.update(dt));
+        safe('UI',       () => { if (Game.UI) { Game.UI.update(dt); Game.UI.updateHUD(); } });
+        safe('QA',       () => Game.QA       && Game.QA.update(dt, now));
+
+        Game.World.renderer.render(Game.World.scene, Game.World.camera);
+
+        // Reset one-frame flags
+        if (inp !== Game.Input.neutral) { inp.weaponNext = false; inp.weaponPrev = false; inp.radioNext = false; }
+      }
+
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
+<!-- END OF FILE -->

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080a18">
+  <title>GLITCH ASCENT // Cyber Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Glitch Ascent home"><span class="brand-mark">G</span><span>GLITCH<span class="accent">_</span>ASCENT</span></a>
+      <div class="top-meta"><span class="live-dot"></span> TOWER UPLINK <b>ACTIVE</b></div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="game-shell" aria-label="Glitch Ascent game">
+      <canvas id="game" width="480" height="270" aria-label="2D platform game"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-left"><span class="eyebrow">STAGE <b id="stage-number">01</b> / 05</span><strong id="stage-name">BOOT SEQUENCE</strong></div>
+        <div class="hud-center"><span class="eyebrow">RUN TIME</span><strong id="timer">00:00.00</strong></div>
+        <div class="hud-right"><span class="eyebrow">OPTIONAL DATA FRUIT</span><strong id="fruit-count">00 <i>/ 10</i></strong></div>
+        <div class="hud-resources">
+          <div class="resource stamina-stack" title="Wall stamina drains while wall-sliding and recovers off the wall">
+            <div class="resource-heading"><span>WALL STAMINA</span><b id="stamina-value">100%</b></div>
+            <div class="meter"><i id="stamina-fill"></i></div>
+            <div class="integrity-status" title="Three hits per stage; no automatic recovery. The first two knock you away; the third causes a death.">
+              <div class="resource-heading"><span>INTEGRITY</span><b id="integrity-value">3/3</b></div>
+              <div class="meter integrity-meter"><i id="integrity-fill"></i></div>
+            </div>
+          </div>
+          <div class="resource route" title="Vertical progress toward this stage's exit">
+            <div class="resource-heading"><span>ASCENT TO EXIT</span><b id="stage-progress">0%</b></div>
+            <div class="meter"><i id="stage-progress-fill"></i></div>
+          </div>
+          <div class="resource abilities" title="One air dash; refills on landing or by collecting a cyan crystal">
+            <div class="resource-heading"><span>AIR DASH</span><b id="dash-status">READY</b></div>
+            <div class="meter dash-indicator" id="dash-indicator"><i></i></div>
+            <div class="rewind" title="R: return to your position from 2 seconds ago when full"><span>REWIND</span><div class="meter"><i id="rewind-fill"></i></div><b>R</b></div>
+          </div>
+        </div>
+      </div>
+      <div id="overlay" class="overlay">
+        <div class="scanline"></div>
+        <div class="menu-content">
+          <div class="eyebrow"><span class="live-dot"></span> EMERGENCY BREACH // 2098</div>
+          <h1>GLITCH<br><span>ASCENT</span></h1>
+          <p class="intro">The tower is collapsing. Your data is still inside.<br>Hack your way up before the system goes dark.</p>
+          <p class="game-rules"><b>GOAL:</b> Reach the exit in all 5 stages. The ascent meter tracks your route.<br><b>DATA FRUIT:</b> Optional collectibles, not score. <b>INTEGRITY:</b> Three hits per stage, no automatic recovery. The first two knock you back; the third causes a death. Falling off the map is fatal.<br><b>RETRIES:</b> Unlimited from the stage start. <b>WALL STAMINA:</b> Drains while wall-sliding; air dash refills on landing or cyan crystals.</p>
+          <div id="file-warning" class="file-warning" hidden>
+            <strong>게임 스크립트를 불러오지 못했습니다.</strong>
+            <span>브라우저는 file:// 주소에서 ES 모듈을 차단합니다. 게임 폴더의 <b>run_game.bat</b>을 실행해 주세요.</span>
+          </div>
+          <div id="stage-select" class="stage-select" aria-label="Select a sector"></div>
+          <button id="start-button" class="primary-button">INITIALIZE RUN <span>↗</span></button>
+          <div class="menu-hint">MOVE <b>WASD / ARROWS</b> <i>·</i> JUMP <b>↑ / W / Z / X / C / SPACE</b> <i>·</i> DASH <b>SHIFT / Z (AIR)</b> <i>·</i> REWIND <b>R</b></div>
+        </div>
+        <div class="overlay-status"><span>SYS://ASCENT_PROTOCOL</span><span>BUILD 2.98.01</span></div>
+      </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="stick">
+          <button data-touch="left" aria-label="Move left">◀</button>
+          <button data-touch="right" aria-label="Move right">▶</button>
+          <button data-touch="up" aria-label="Move up">▲</button>
+          <button data-touch="down" aria-label="Move down">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button data-touch="jump" class="jump-touch" aria-label="Jump">JUMP</button>
+          <button data-touch="dash" class="dash-touch" aria-label="Dash">DASH</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><span>DEATHS <b id="deaths">00</b></span><span>NO SCORE · 3-HIT INTEGRITY · UNLIMITED RETRIES</span><span>V 2.98 <i>●</i></span></footer>
+  </main>
+  <script>
+    if (location.protocol === "file:") {
+      document.querySelector("#file-warning").hidden = false;
+      const startButton = document.querySelector("#start-button");
+      startButton.disabled = true;
+      startButton.textContent = "OPEN RUN_GAME.BAT";
+    } else {
+      const gameModule = document.createElement("script");
+      gameModule.type = "module";
+      gameModule.src = "./main.js";
+      document.body.append(gameModule);
+    }
+  </script>
+</body>
+</html>
