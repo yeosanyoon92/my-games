@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
 const THREE = window.THREE;
 const { MAX_FEATHERS } = window.GameWorld;
 
@@ -31,7 +31,7 @@ function createPlayer(scene, world) {
   group.traverse(object => { if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; } });
   scene.add(group);
 
-  // 상승기류가 있는 지형(절벽·설산·하늘섬)
+  // ?湲媛 ? 吏????ㅼ???
   const UPDRAFT = new Set(['glacier', 'cliffs', 'canyon', 'sky', 'observatory']);
 
   return {
@@ -74,7 +74,7 @@ function createPlayer(scene, world) {
       const inWater = !room && this.grounded && heightAt(this.position.x, this.position.z) <= waterLevel + .35;
       if (inWater !== this.swimming) {
         this.swimming = inWater;
-        if (inWater) onLand('첨벙! 헤엄쳐서 가까운 섬으로 가 봐요');
+        if (inWater) onLand('泥⑤! ?ㅼ爾 媛源 ?ъ濡?媛 遊');
       }
       const speed = room ? 6 : inWater ? 4.2 : this.gliding ? 11.5 : 8.5;
       const blend = this.grounded ? 13 : 2.8;
@@ -84,8 +84,7 @@ function createPlayer(scene, world) {
       if (room) {
         let nx = THREE.MathUtils.clamp(this.position.x + this.velocity.x * dt, room.cx - 11.6, room.cx + 11.6);
         let nz = THREE.MathUtils.clamp(this.position.z + this.velocity.z * dt, room.cz - 8.2, room.cz + 8.8);
-        if (Math.abs(nx - room.cx) < 5.2 && nz < room.cz - 3.9) nz = room.cz - 3.9; // 카운터
-        this.position.x = nx;
+        if (Math.abs(nx - room.cx) < 5.2 && nz < room.cz - 3.9) nz = room.cz - 3.9; // 移??        this.position.x = nx;
         this.position.z = nz;
       } else {
         const nextX = THREE.MathUtils.clamp(this.position.x + this.velocity.x * dt, bounds.minX, bounds.maxX);
@@ -93,7 +92,7 @@ function createPlayer(scene, world) {
         const currentFloor = heightAt(this.position.x, this.position.z);
         const nextFloor = heightAt(nextX, nextZ);
         if (this.grounded && nextFloor <= waterLevel + .35 && currentFloor > waterLevel + 1) {
-          // 육지에서 바다로 걸어 들어가지 못하게 막음
+          // ?≪?? 諛濡?嫄 ?ㅼ媛吏 紐寃?留
           this.velocity.x *= .08;
           this.velocity.z *= .08;
         } else if (this.grounded && nextFloor > currentFloor + .85) {
@@ -104,7 +103,7 @@ function createPlayer(scene, world) {
             this.position.z = nextZ;
             this.position.y = nextFloor;
             this.velocity.y = 0;
-            onLand('절벽을 올랐어요! 황금 깃털 -1');
+            onLand('????щ?! ?⑷ 源 -1');
           } else {
             this.velocity.x *= .08;
             this.velocity.z *= .08;
@@ -113,7 +112,7 @@ function createPlayer(scene, world) {
           this.position.x = nextX;
           this.position.z = nextZ;
         }
-        // 나무·바위·건물·NPC 등 지형지물 충돌
+        // ?Т諛嫄ЪNPC ??吏??臾?異⑸
         world.collide(this.position, this.position.y, .45);
       }
 
@@ -131,7 +130,7 @@ function createPlayer(scene, world) {
           this.gliding = false;
           this.diving = false;
           input.jumpPressed = false;
-          onLand('날개짓!');
+          onLand('?吏?');
         }
       }
       this.gliding = !this.grounded && input.glide && this.velocity.y < 2;
@@ -141,7 +140,7 @@ function createPlayer(scene, world) {
         else if (this.gliding) {
           this.velocity.y = Math.max(-1.65, this.velocity.y - 1.4 * dt);
           const here = room ? null : world.findRegionAt(this.position.x, this.position.z);
-          if (here && UPDRAFT.has(here.biome)) this.velocity.y = Math.min(3.2, this.velocity.y + 6.5 * dt); // 상승기류
+          if (here && UPDRAFT.has(here.biome)) this.velocity.y = Math.min(3.2, this.velocity.y + 6.5 * dt); // ?湲
         } else this.velocity.y -= 20 * dt;
         this.position.y += this.velocity.y * dt;
       }
@@ -156,12 +155,12 @@ function createPlayer(scene, world) {
         this.diving = false;
         this.airUses = 0;
         this.featherCount = Math.min(MAX_FEATHERS, this.featherCount + dt * 2.2);
-        if (wasAirborne) onLand(wasDiving ? '착지!' : '');
+        if (wasAirborne) onLand(wasDiving ? '李⑹?!' : '');
       } else if (this.grounded && this.position.y > floor + .6 && !room) {
-        // 낭떠러지 끝에서 발을 헛디딘 경우: 낙하 시작
+        // ???ъ? ???諛 ???寃: ? ?
         this.grounded = false;
       } else if (this.grounded) {
-        // 완만한 내리막은 지면에 붙어서 걷기
+        // ????━留? 吏硫 遺??嫄
         this.position.y = floor;
       }
       const moving = Math.hypot(this.velocity.x, this.velocity.z) > .25;
@@ -176,3 +175,4 @@ function createPlayer(scene, world) {
 
 window.GamePlayer = { createPlayer };
 })();
+

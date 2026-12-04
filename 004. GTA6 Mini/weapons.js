@@ -1,18 +1,18 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.Weapons = {
   defs: {
-    fist:    { name:'주먹',       ammo:-1, maxAmmo:-1, fireRate:0.6,  damage:15, range:2.5,  type:'melee',   spread:0 },
-    bat:     { name:'야구배트',   ammo:-1, maxAmmo:-1, fireRate:0.5,  damage:35, range:3.0,  type:'melee',   spread:0 },
-    pistol:  { name:'권총',       ammo:12, maxAmmo:60, fireRate:0.28, damage:22, range:40,   type:'ranged',  spread:0.04 },
-    smg:     { name:'소총/기관단총',ammo:30,maxAmmo:120,fireRate:0.11,damage:22,range:48,type:'ranged',spread:0.055 },
-    shotgun: { name:'산탄총',     ammo:6,  maxAmmo:30, fireRate:0.85, damage:60, range:54,   type:'ranged',  spread:0.25 },
-    grenade: { name:'수류탄',     ammo:4,  maxAmmo:12, fireRate:1.0,  damage:80, range:8,    type:'throw',   spread:0 },
-    molotov: { name:'화염병',     ammo:4,  maxAmmo:12, fireRate:1.0,  damage:40, range:6,    type:'throw',   spread:0 },
-    rocket:  { name:'바주카포',   ammo:3,  maxAmmo:12, fireRate:2.0,  damage:260,range:120, blastRadius:8, type:'rocket',  spread:0 },
-    flamethrower:{name:'화염방사기',ammo:200,maxAmmo:600,fireRate:0.06,damage:18,range:36,type:'ranged',spread:0.12},
-    smoke:   { name:'연막탄',     ammo:6,  maxAmmo:30, fireRate:1.2,  damage:0, range:10,   type:'throw',   spread:0 },
-    mine:    { name:'지뢰',       ammo:8,  maxAmmo:24, fireRate:1.5,  damage:180,range:7,throwDistance:18,type:'throw',spread:0 }
+    fist:    { name:'二㉨',       ammo:-1, maxAmmo:-1, fireRate:0.6,  damage:15, range:2.5,  type:'melee',   spread:0 },
+    bat:     { name:'?諛',   ammo:-1, maxAmmo:-1, fireRate:0.5,  damage:35, range:3.0,  type:'melee',   spread:0 },
+    pistol:  { name:'沅',       ammo:12, maxAmmo:60, fireRate:0.28, damage:22, range:40,   type:'ranged',  spread:0.04 },
+    smg:     { name:'?/湲??⑥',ammo:30,maxAmmo:120,fireRate:0.11,damage:22,range:48,type:'ranged',spread:0.055 },
+    shotgun: { name:'?珥?,     ammo:6,  maxAmmo:30, fireRate:0.85, damage:60, range:54,   type:'ranged',  spread:0.25 },
+    grenade: { name:'???,     ammo:4,  maxAmmo:12, fireRate:1.0,  damage:80, range:8,    type:'throw',   spread:0 },
+    molotov: { name:'?蹂?,     ammo:4,  maxAmmo:12, fireRate:1.0,  damage:40, range:6,    type:'throw',   spread:0 },
+    rocket:  { name:'諛＜移',   ammo:3,  maxAmmo:12, fireRate:2.0,  damage:260,range:120, blastRadius:8, type:'rocket',  spread:0 },
+    flamethrower:{name:'?諛⑹湲?,ammo:200,maxAmmo:600,fireRate:0.06,damage:18,range:36,type:'ranged',spread:0.12},
+    smoke:   { name:'???,     ammo:6,  maxAmmo:30, fireRate:1.2,  damage:0, range:10,   type:'throw',   spread:0 },
+    mine:    { name:'吏猶?,       ammo:8,  maxAmmo:24, fireRate:1.5,  damage:180,range:7,throwDistance:18,type:'throw',spread:0 }
   },
   current: 'pistol',
   _reloadTimer: 0,
@@ -411,3 +411,4 @@ Game.Weapons = {
 };
 
 // END OF FILE
+

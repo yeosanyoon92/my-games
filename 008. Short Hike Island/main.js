@@ -1,8 +1,8 @@
-(() => {
+﻿(() => {
 if (!window.THREE) {
   const startButton = document.querySelector('#start-button');
   const toast = document.querySelector('#toast');
-  const message = '게임 그래픽을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 페이지를 새로고침해 주세요.';
+  const message = '寃 洹? 遺?ㅼ? 紐?. ????????????吏瑜??怨??二??';
   toast.textContent = message;
   toast.classList.add('visible');
   startButton.addEventListener('click', () => {
@@ -38,7 +38,7 @@ const keys = new Set();
 const input = { forward: 0, right: 0, jumpPressed: false, glide: false, dive: false };
 const glacier = world.findRegionById('glacier-peak');
 
-// ───────── 조명 ─────────
+// ????????? 議 ?????????
 const ambient = new THREE.HemisphereLight('#fff0d4', '#71847a', 1.35);
 scene.add(ambient);
 const sun = new THREE.DirectionalLight('#ffe3b2', 2.45);
@@ -53,7 +53,7 @@ sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -.00035;
 scene.add(sun, sun.target);
 
-// 점광원이 100개 가까이 있으면 셰이더가 터지므로 플레이어 근처 N개만 켠다.
+// ?? 100媛?媛源 ?硫???? ??誘濡??? 洹 N媛 耳.
 const pointLights = [];
 scene.traverse(object => { if (object.isPointLight && object.parent === scene) pointLights.push(object); });
 const MAX_ACTIVE_LIGHTS = 8;
@@ -89,7 +89,7 @@ fireflyGeometry.setAttribute('position', new THREE.BufferAttribute(fireflyPositi
 const fireflies = new THREE.Points(fireflyGeometry, new THREE.PointsMaterial({ color: '#ffefab', size: .28, transparent: true, opacity: 0, sizeAttenuation: true }));
 scene.add(fireflies);
 
-// ───────── UI 참조 ─────────
+// ????????? UI 李“ ?????????
 const $ = selector => document.querySelector(selector);
 const ui = {
   start: $('#start-screen'), featherCount: $('#feather-count'), pips: $('#feather-pips'),
@@ -104,7 +104,7 @@ const ui = {
   lookout: $('#lookout-overlay'), lookoutTarget: $('#lookout-target')
 };
 
-// ───────── 상태 ─────────
+// ????????? ? ?????????
 let pixelMode = false;
 let started = false;
 let endingFrozen = false;
@@ -131,19 +131,19 @@ const scope = { yaw: 0, pitch: 0, fov: 26, targetIndex: 0 };
 const normalFog = { near: world.regions.length ? 185 : 185, far: 660 };
 
 const CROWD_LINES = [
-  '오늘은 바람이 좋아서 빨래가 금방 마르겠어요.', '저 높은 봉우리에서 금빛 빛이 번쩍이는 걸 봤어요!',
-  '조개를 줍다 보면 하루가 훌쩍 지나가요.', '부두에서 배를 타면 다른 섬까지 금방이에요.',
-  '깃털이 모자라면 땅에서 잠깐 쉬어 보세요.', '이 섬 NPC는 부탁이 많지만 보답도 좋아요.'
+  '?ㅻ? 諛??醫??鍮⑤媛 湲 留Ⅴ寃??', '? ?? 遊由ъ??湲 鍮 踰? 嫄?遊ㅼ??',
+  '議瑜?以 蹂㈃ ?（媛 ? 吏????', '遺???諛? ?硫??ㅻⅨ ?ш吏 湲???',
+  '源??紐⑥?㈃ ???? ?ъ 蹂??', '????NPC??遺? 留?留?蹂??醫??'
 ];
 const ACTIVITY_LINES = {
-  delivery: '편지를 한 통 전달했어요', forage: '반짝이는 것을 하나 주웠어요', fireflies: '반딧불이 한 마리 날아올랐어요',
-  fishing: '낚싯줄이 팽팽해졌어요! 한 마리 낚았어요', runes: '문양이 희미하게 빛났어요', dig: '땅속에서 무언가 나왔어요',
-  crystals: '수정이 맑은 소리를 냈어요', surf: '파도를 한 번 탔어요', mosaic: '색유리를 한 조각 맞췄어요',
-  sport: '멋진 한 판을 즐겼어요', care: '아픈 동물을 한 마리 위로했어요', stars: '별자리를 하나 찾았어요',
-  garden: '꽃에 물을 주었어요', signal: '등대 신호를 보냈어요', parade: '행진에 박자를 맞췄어요',
-  performance: '박수를 받았어요', harvest: '수확물을 한 바구니 담았어요', music: '멋진 음을 하나 연주했어요',
-  rescue: '길 잃은 친구를 한 명 구조했어요', photo: '무지개 사진을 한 장 찍었어요', gallery: '작품 한 점을 감상했어요',
-  wildlife: '새 한 마리를 관찰했어요', theatre: '무대 조명을 맞췄어요', explore: '주변을 살펴보았어요'
+  delivery: '??瑜?????????, forage: '諛? 寃 ? 二?', fireflies: '諛遺 ??留━ ??щ?',
+  fishing: '?以 ???! ??留━ ??', runes: '臾???щ?? 鍮?', dig: '?? 臾媛 ??',
+  crystals: '???留? ?━瑜????, surf: '?瑜???踰????, mosaic: '?由щ? ??議 留?',
+  sport: '硫 ??? 利?', care: '? ?Ъ????留━ ????, stars: '蹂由щ? ? 李?',
+  garden: '苑 臾 二?', signal: '?? ?瑜?蹂?', parade: '???諛瑜?留?',
+  performance: '諛瑜?諛?', harvest: '?臾 ??諛????', music: '硫 ? ? ?＜???,
+  rescue: '湲??? 移瑜???紐?援ъ“???, photo: '臾?媛??ъ??????李?', gallery: '? ??? 媛???,
+  wildlife: '????留━瑜?愿李?', theatre: '臾? 議??留?', explore: '二????蹂?'
 };
 
 function resize() {
@@ -170,10 +170,10 @@ const modalOpen = () => ![ui.help, ui.journal, ui.map].every(panel => panel.clas
 const questOf = region => quests.regions[region.id];
 const completedCount = () => world.regions.filter(region => questOf(region).status === 'complete').length;
 
-// ───────── HUD ─────────
+// ????????? HUD ?????????
 function timeLabel() {
   const h = worldTime % 24;
-  return h < 5 || h >= 21 ? '밤' : h < 8 ? '이른 아침' : h < 17 ? '낮' : h < 20 ? '노을' : '저녁';
+  return h < 5 || h >= 21 ? '諛? : h < 8 ? '?Ⅸ ?' : h < 17 ? '?? : h < 20 ? '?' : '???;
 }
 
 function dockFor(region) {
@@ -183,14 +183,14 @@ function dockFor(region) {
 function refreshHud() {
   const whole = Math.floor(player.featherCount);
   const cold = currentRegion && currentRegion.biome === 'glacier';
-  ui.featherCount.innerHTML = `${cold ? '❄' : '✦'} <strong>${whole}</strong> <span>/ ${MAX_FEATHERS}</span>`;
+  ui.featherCount.innerHTML = `${cold ? '?? : '??} <strong>${whole}</strong> <span>/ ${MAX_FEATHERS}</span>`;
   ui.featherCount.style.color = cold ? '#d9efff' : '';
   ui.pips.innerHTML = Array.from({ length: MAX_FEATHERS }, (_, i) => `<i class="pip${i < whole ? ' on' : ''}"></i>`).join('');
   ui.coin.textContent = player.coins;
   ui.questCount.textContent = `${completedCount()}/${world.regions.length}`;
   ui.region.textContent = currentRegion
-    ? `${currentRegion.icon} ${currentRegion.name} · ${timeLabel()}`
-    : `바다 위 · ${timeLabel()}`;
+    ? `${currentRegion.icon} ${currentRegion.name}  ${timeLabel()}`
+    : `諛 ?? ${timeLabel()}`;
   const h = Math.floor(worldTime) % 24;
   const m = Math.floor((worldTime % 1) * 60);
   ui.clock.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
@@ -205,17 +205,17 @@ function refreshHud() {
   const direction = Math.atan2(target.x - player.position.x, -(target.z - player.position.z)) - player.cameraYaw;
   ui.routeArrow.style.transform = `rotate(${direction * 180 / Math.PI}deg)`;
   if (quests.summit === 'complete') {
-    ui.objective.textContent = '섬을 자유롭게 둘러보세요';
-    ui.routeDistance.textContent = `정상 도착 · 부탁 ${completedCount()}/${world.regions.length}`;
-    ui.routeTip.textContent = '지도(M)로 다른 섬의 친구들을 만나 보세요';
+    ui.objective.textContent = '?ъ ?濡? ?蹂??;
+    ui.routeDistance.textContent = `? ?  遺??${completedCount()}/${world.regions.length}`;
+    ui.routeTip.textContent = '吏??M)濡??ㅻⅨ ?ъ 移?ㅼ 留 蹂??;
   } else if (currentRegion === glacier) {
-    ui.objective.textContent = '매의 봉우리 정상으로';
-    ui.routeDistance.textContent = `정상까지 ${Math.round(summitDistance)} m`;
-    ui.routeTip.textContent = player.featherCount < 1 ? '깃털이 회복될 때까지 땅에서 쉬어 보세요' : '금빛 빛기둥을 향해 오르고, 상승기류에서 활강해 보세요';
+    ui.objective.textContent = '留ㅼ 遊由???';
+    ui.routeDistance.textContent = `?源? ${Math.round(summitDistance)} m`;
+    ui.routeTip.textContent = player.featherCount < 1 ? '源??????吏 ????ъ 蹂?? : '湲 鍮?μ ?ν ?ㅻⅤ怨? ?湲? ???蹂??;
   } else {
-    ui.objective.textContent = '매의 봉우리 정상으로';
-    ui.routeDistance.textContent = `빙하봉우리 섬 · 지도(M)에서 출항`;
-    ui.routeTip.textContent = '화살표는 가까운 부두를 가리켜요. 부두에서 E를 누르면 지도가 열려요';
+    ui.objective.textContent = '留ㅼ 遊由???';
+    ui.routeDistance.textContent = `鍮遊由??? 吏??M)? 異`;
+    ui.routeTip.textContent = '?? 媛源 遺?? 媛由ъ?? 遺???E瑜??Ⅴ硫?吏?? ???;
   }
 }
 
@@ -244,13 +244,13 @@ function renderMap() {
     const done = q.status === 'complete';
     button.className = `map-item${region === currentRegion ? ' current' : ''}${done ? ' done' : ''}`;
     button.disabled = region === currentRegion;
-    button.innerHTML = `<span class="map-icon">${region.icon}</span><span class="map-name"><strong>${region.name}${region === glacier ? ' ★' : ''}</strong><small>${region.event} · ${done ? '완료' : `${Math.min(q.collected, q.required)}/${q.required}`}${region === currentRegion ? ' · 현재 위치' : ''}</small></span>`;
+    button.innerHTML = `<span class="map-icon">${region.icon}</span><span class="map-name"><strong>${region.name}${region === glacier ? ' ?? : ''}</strong><small>${region.event}  ${done ? '?' : `${Math.min(q.collected, q.required)}/${q.required}`}${region === currentRegion ? '  ? ?' : ''}</small></span>`;
     button.addEventListener('click', () => sailTo(region));
     ui.mapList.appendChild(button);
   });
 }
 
-// ───────── 이동·배 ─────────
+// ????????? ?諛??????????
 function distanceToSummit() {
   return Math.hypot(player.position.x - world.summit.x, player.position.z - world.summit.z);
 }
@@ -267,7 +267,7 @@ function sailTo(region) {
   closePanels();
   sailing = true;
   ui.fade.classList.add('on');
-  toast(`${region.name}(으)로 출항합니다…`, 1600);
+  toast(`${region.name}(??濡?異?⑸?ㅲ?, 1600);
   audio.playSfx('sail');
   window.setTimeout(() => {
     if (player.interior) leaveInterior(false);
@@ -278,7 +278,7 @@ function sailTo(region) {
   }, 700);
 }
 
-// ───────── 건물 내부 ─────────
+// ????????? 嫄Ъ ?? ?????????
 function enterInterior(region) {
   const room = world.interiors.get(region.id);
   if (!room || !region.building) return;
@@ -290,7 +290,7 @@ function enterInterior(region) {
     { position: new THREE.Vector3(room.centerX, room.baseY, room.centerZ + 6.8), visible: true, userData: { kind: 'exit', region } },
     { position: new THREE.Vector3(room.centerX, room.baseY, room.centerZ - 2.6), visible: true, userData: { kind: 'counter', region } }
   ];
-  toast(`${region.landmark} 안으로 들어왔어요`);
+  toast(`${region.landmark} ?濡??ㅼ???);
   audio.playSfx('pickup');
   snapCamera();
 }
@@ -305,13 +305,13 @@ function leaveInterior(announce = true) {
   roomObjects = [];
   const b = region.building;
   player.exitInterior(b.position.x, b.position.z + b.userData.depth / 2 + 3);
-  if (announce) toast('밖으로 나왔어요');
+  if (announce) toast('諛濡???');
   snapCamera();
 }
 
-// ───────── 망원경 ─────────
+// ????????? 留寃??????????
 function lookoutTargets() {
-  return [{ name: '★ 매의 봉우리 정상', pos: world.summit }, ...world.regions.map(region => ({ name: `${region.icon} ${region.name}`, pos: region.landmarkPosition }))];
+  return [{ name: '??留ㅼ 遊由??', pos: world.summit }, ...world.regions.map(region => ({ name: `${region.icon} ${region.name}`, pos: region.landmarkPosition }))];
 }
 function aimScope(index) {
   const targets = lookoutTargets();
@@ -323,7 +323,7 @@ function aimScope(index) {
   const horizontal = Math.max(1, Math.hypot(dx, dz));
   scope.yaw = Math.atan2(-dx, -dz);
   scope.pitch = Math.atan2(target.pos.y + 12 - (eye.y + 3), horizontal);
-  ui.lookoutTarget.textContent = `${target.name} · ${Math.round(horizontal)} m`;
+  ui.lookoutTarget.textContent = `${target.name}  ${Math.round(horizontal)} m`;
 }
 function setLookoutMode(active) {
   if (active && !world.lookout) return;
@@ -334,7 +334,7 @@ function setLookoutMode(active) {
   if (active) {
     scope.fov = 26;
     aimScope(0);
-    toast('망원경 시야 · Space로 다음 섬, WASD/드래그로 둘러보기, E/Esc로 돌아가기', 3200);
+    toast('留寃??  Space濡??ㅼ ?? WASD/?洹 ?蹂, E/Esc濡??媛湲?, 3200);
   } else {
     camera.fov = 54;
     camera.updateProjectionMatrix();
@@ -342,7 +342,7 @@ function setLookoutMode(active) {
   }
 }
 
-// ───────── 상호작용 ─────────
+// ????????? ?? ?????????
 const interactables = [
   ...world.props.filter(o => ['collectible', 'activity', 'dock', 'lookout'].includes(o.userData.kind)),
   ...world.npcs,
@@ -371,16 +371,16 @@ function nearestObject(maxDistance = 3.4) {
 function nearestLabel(object) {
   const data = object.userData;
   switch (data.kind) {
-    case 'npc': return `<b>E</b> 이야기 나누기 · ${data.name}`;
-    case 'crowd': return '<b>E</b> 인사하기';
-    case 'collectible': return `<b>E</b> ${data.itemName} 줍기`;
+    case 'npc': return `<b>E</b> ?湲??湲? ${data.name}`;
+    case 'crowd': return '<b>E</b> ??';
+    case 'collectible': return `<b>E</b> ${data.itemName} 以`;
     case 'activity': return `<b>E</b> ${data.region.event}`;
-    case 'dock': return '<b>E</b> 배 타고 다른 섬으로 (지도)';
-    case 'lookout': return '<b>E</b> 망원경 보기';
-    case 'door': return `<b>E</b> 들어가기 · ${data.region.landmark}`;
-    case 'exit': return '<b>E</b> 밖으로 나가기';
-    case 'counter': return '<b>E</b> 안내 데스크';
-    default: return '<b>E</b> 상호작용';
+    case 'dock': return '<b>E</b> 諛??怨??ㅻⅨ ?ъ濡?(吏??';
+    case 'lookout': return '<b>E</b> 留寃?蹂';
+    case 'door': return `<b>E</b> ?ㅼ媛湲? ${data.region.landmark}`;
+    case 'exit': return '<b>E</b> 諛濡???湲?;
+    case 'counter': return '<b>E</b> ? ???;
+    default: return '<b>E</b> ??';
   }
 }
 
@@ -391,7 +391,7 @@ function grantRegionReward(region) {
   player.addFeather(1);
   player.coins += 2;
   audio.playSfx('reward');
-  toast(`${region.name} 부탁 완료! 황금 깃털 +1, 동전 +2`, 2800);
+  toast(`${region.name} 遺???! ?⑷ 源 +1, ? +2`, 2800);
   refreshHud();
 }
 
@@ -402,7 +402,7 @@ function finishActivity(region) {
   player.addFeather(1);
   player.coins += 1;
   audio.playSfx('reward');
-  toast(`${region.event} 성공! 황금 깃털 +1, 동전 +1`, 2600);
+  toast(`${region.event} ?! ?⑷ 源 +1, ? +1`, 2600);
   refreshHud();
 }
 
@@ -410,11 +410,11 @@ function doActivity(region) {
   const q = questOf(region);
   const mode = region.activityType;
   if (mode === 'rings' || mode === 'canoe') {
-    toast(q.activityDone ? `${region.event}을(를) 이미 마쳤어요!` : `${region.event} · 반짝이는 고리를 지나가세요 (${q.activity}/${ACTIVITY_GOAL})`);
+    toast(q.activityDone ? `${region.event}??瑜? ?? 留?!` : `${region.event}  諛? 怨━瑜?吏??? (${q.activity}/${ACTIVITY_GOAL})`);
     return;
   }
   if (q.activityDone) {
-    toast(`${region.event}은(는) 이미 마쳤어요. 또 해도 즐거워요!`);
+    toast(`${region.event}?(?? ?? 留?. ??? 利?!`);
     audio.playSfx('pickup');
     return;
   }
@@ -422,14 +422,14 @@ function doActivity(region) {
   activityCooldown = elapsed + .7;
   q.activity++;
   audio.playSfx('pickup');
-  toast(`${region.event} ${q.activity}/${ACTIVITY_GOAL} · ${ACTIVITY_LINES[mode] || ACTIVITY_LINES.explore}`);
+  toast(`${region.event} ${q.activity}/${ACTIVITY_GOAL}  ${ACTIVITY_LINES[mode] || ACTIVITY_LINES.explore}`);
   if (q.activity >= ACTIVITY_GOAL) finishActivity(region);
 }
 
 function interact(object) {
   if (!object) {
-    if (player.swimming) { toast('첨벙첨벙! 물장구를 쳤어요.'); audio.playSfx('splash'); }
-    else toast('바람 소리만 들려요. 반짝이는 것이나 친구를 찾아봐요.');
+    if (player.swimming) { toast('泥⑤泥⑤! 臾援щ? 爾ㅼ??'); audio.playSfx('splash'); }
+    else toast('諛 ?━留??ㅻ?? 諛? 寃??移瑜?李遊.');
     return;
   }
   const data = object.userData;
@@ -443,7 +443,7 @@ function interact(object) {
     q.collected++;
     audio.playSfx('pickup');
     const ready = q.collected >= q.required && q.status !== 'complete';
-    toast(ready ? `${data.itemName} ${q.collected}/${q.required} · ${object.userData.regionId === region.id ? region.npc : '친구'}에게 돌아가 보자!` : `${data.itemName}를 주웠어요 · ${Math.min(q.collected, q.required)}/${q.required}`);
+    toast(ready ? `${data.itemName} ${q.collected}/${q.required}  ${object.userData.regionId === region.id ? region.npc : '移'}? ?媛 蹂!` : `${data.itemName}瑜?二?  ${Math.min(q.collected, q.required)}/${q.required}`);
   } else if (data.kind === 'activity') doActivity(data.region);
   else if (data.kind === 'dock') openPanel(ui.map);
   else if (data.kind === 'lookout') setLookoutMode(true);
@@ -453,12 +453,12 @@ function interact(object) {
     const q = questOf(data.region);
     toast(`${data.region.landmark}: ${data.region.detail}`, 3600);
     if (!q.flags) q.flags = {};
-    if (!q.flags.counter) { q.flags.counter = true; player.coins += 1; toast(`${data.region.landmark}: ${data.region.detail} (동전 +1)`, 3600); refreshHud(); }
+    if (!q.flags.counter) { q.flags.counter = true; player.coins += 1; toast(`${data.region.landmark}: ${data.region.detail} (? +1)`, 3600); refreshHud(); }
   }
   refreshHud();
 }
 
-// ───────── 대화 ─────────
+// ????????? ????????????
 function closeDialogue() {
   ui.dialogue.classList.add('hidden');
   dialogActive = false;
@@ -492,7 +492,7 @@ function handleChoice(region, choice) {
   if (choice.action === 'close') { closeDialogue(); return; }
   if (choice.action === 'start') {
     if (q.status === 'available') q.status = 'in_progress';
-    toast(`새로운 이야기 · ${region.name}`);
+    toast(`????湲? ${region.name}`);
     audio.playSfx('pickup');
   } else if (choice.action === 'complete') {
     if (q.collected >= q.required) grantRegionReward(region);
@@ -500,7 +500,7 @@ function handleChoice(region, choice) {
   ui.dialogueText.textContent = choice.reply || '';
   const next = document.createElement('button');
   next.type = 'button';
-  next.textContent = '고마워!';
+  next.textContent = '怨??';
   next.addEventListener('click', closeDialogue);
   ui.choices.replaceChildren(next);
   refreshHud();
@@ -521,7 +521,7 @@ function triggerEnding() {
   camera.updateProjectionMatrix();
 }
 
-// ───────── 입력 ─────────
+// ????????? ? ?????????
 function triggerJump() {
   input.jumpPressed = true;
   window.setTimeout(() => { input.jumpPressed = false; }, 120);
@@ -567,7 +567,7 @@ window.addEventListener('keyup', handleKeyUp);
 window.addEventListener('blur', () => { keys.clear(); input.glide = false; input.dive = false; });
 
 function syncSoundButton() {
-  ui.sound.textContent = audio.enabled ? '♫ 소리 끄기' : '♫ 소리 켜기';
+  ui.sound.textContent = audio.enabled ? '???━ ?' : '???━ 耳';
 }
 
 function begin() {
@@ -577,7 +577,7 @@ function begin() {
   audio.start();
   syncSoundButton();
   updateRegion();
-  toast('지도(M)에서 빙하봉우리 섬으로 출항해 금빛 빛기둥을 따라가 보세요.', 4200);
+  toast('吏??M)? 鍮遊由??ъ濡?異??湲 鍮?μ ?媛 蹂??', 4200);
 }
 $('#start-button').addEventListener('click', begin);
 $('#ending-close').addEventListener('click', () => { ui.ending.classList.add('hidden'); endingFrozen = false; });
@@ -687,7 +687,7 @@ function applyMovementInput() {
   input.dive = keys.has('ControlLeft') || keys.has('ControlRight') || keys.has('KeyX');
 }
 
-// ───────── 카메라 ─────────
+// ????????? 移???????????
 function placeCamera(dt, snap = false) {
   if (telescopeMode) {
     const eye = world.lookout.position;
@@ -708,7 +708,7 @@ function placeCamera(dt, snap = false) {
     player.position.y + 2 + Math.sin(pitch) * distance,
     player.position.z + Math.cos(yaw) * distance * Math.cos(pitch)
   );
-  // 카메라가 땅 속으로 파고들지 않게
+  // 移?? ???濡???ㅼ? ?
   const groundY = (player.interior ? player.interior.floorY : world.heightAt(cameraTarget.x, cameraTarget.z)) + 1.2;
   if (cameraTarget.y < groundY) cameraTarget.y = groundY;
   if (snap) camera.position.copy(cameraTarget);
@@ -721,7 +721,7 @@ function placeCamera(dt, snap = false) {
   }
 }
 
-// ───────── 시간·날씨 ─────────
+// ????????? ?? ?????????
 function updateTime(dt) {
   worldTime = (worldTime + dt * .12) % 24;
   const hour = worldTime % 24;
@@ -740,7 +740,7 @@ function updateTime(dt) {
   sun.intensity = .18 + daylight * 2.27;
   stars.material.opacity = THREE.MathUtils.smoothstep(night, .25, .92);
   fireflies.material.opacity = THREE.MathUtils.smoothstep(night, .3, .9) * .9;
-  // 그림자 카메라가 플레이어를 따라다니도록 태양을 플레이어 기준으로 배치
+  // 洹┝??移?? ??瑜???ㅻ? ????? 湲?? 諛
   sun.target.position.copy(player.position);
   sun.position.set(
     player.position.x + Math.cos(hour / 24 * Math.PI * 2) * 45,
@@ -787,7 +787,7 @@ function angleDamp(current, target, dt) {
   return current + diff * (1 - Math.exp(-6 * dt));
 }
 
-// ───────── 메인 루프 ─────────
+// ????????? 硫 猷⑦ ?????????
 const waterAttribute = world.water.geometry.attributes.position;
 const waterBase = world.water.userData.waveBase;
 
@@ -834,7 +834,7 @@ function animate() {
   if (frame % 6 === 0) updateLights();
   if (frame % 10 === 0) updateRegion();
 
-  // 물결
+  // 臾
   for (let i = 0; i < waterAttribute.count; i++) {
     const offset = i * 3;
     waterAttribute.array[offset + 2] = waterBase[offset + 2] +
@@ -850,7 +850,7 @@ function animate() {
   world.summitGlow.intensity = 4.2 + Math.sin(elapsed * 1.8) * .8;
   updateWeather(dt);
 
-  // 주변 오브젝트 애니메이션 (가까운 것만)
+  // 二? ?ㅻ? ?硫??(媛源 寃)
   const px = player.position.x;
   const pz = player.position.z;
   for (const object of interactables) {
@@ -872,7 +872,7 @@ function animate() {
   for (let i = 0; i < 55; i++) fireflyPositions[i * 3 + 1] = 1.3 + Math.sin(elapsed * 1.1 + i * 1.7) * .65 + Math.abs(Math.sin(i)) * 4;
   fireflyGeometry.attributes.position.needsUpdate = true;
 
-  // 비행 고리
+  // 鍮 怨━
   if (started && !player.interior) {
     for (const ring of world.checkpointRings) {
       if (ring.userData.passed) continue;
@@ -884,7 +884,7 @@ function animate() {
         ring.material.emissiveIntensity = .08;
         q.activity++;
         audio.playSfx('pickup');
-        toast(`${region.event} ${q.activity}/${ACTIVITY_GOAL} · 고리 통과!`);
+        toast(`${region.event} ${q.activity}/${ACTIVITY_GOAL}  怨━ ?!`);
         if (q.activity >= ACTIVITY_GOAL) finishActivity(region);
       }
     }
@@ -921,3 +921,4 @@ updateLights();
 refreshHud();
 animate();
 })();
+

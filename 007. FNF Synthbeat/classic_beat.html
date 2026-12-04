@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -70,43 +70,43 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 <main class="shell">
-  <header class="top"><div class="brand">CB<span>//</span><b> CLASSIC BEAT</b></div><div class="live" id="audioStatus"><i></i><span>오디오 준비됨 · 시작 버튼을 누르세요</span></div></header>
-  <section class="hero"><div><div class="eyebrow">30 STAGES · BEETHOVEN · MOZART · BACH · GRIEG · MORE</div><h1>PLAY THE <em>MASTERS.</em></h1></div><p>클래식 명곡 30곡 · 곡마다 다른 난이도<br>시작 후 <b>3초 카운트다운</b> → 준비 시간 제공</p></section>
+  <header class="top"><div class="brand">CB<span>//</span><b> CLASSIC BEAT</b></div><div class="live" id="audioStatus"><i></i><span>?ㅻ??以鍮  ? 踰???Ⅴ?</span></div></header>
+  <section class="hero"><div><div class="eyebrow">30 STAGES  BEETHOVEN  MOZART  BACH  GRIEG  MORE</div><h1>PLAY THE <em>MASTERS.</em></h1></div><p>???紐 30怨? 怨〓???ㅻⅨ ???br>? ??<b>3珥?移???/b> ??以鍮?? ?</p></section>
   <section class="picker">
-    <div class="chips" id="chips"><button class="chip active" data-f="all">전체 30곡</button><button class="chip" data-f="1">★ 입문 1–3</button><button class="chip" data-f="2">★ 중급 4–6</button><button class="chip" data-f="3">★ 고급 7–8</button><button class="chip" data-f="4">★ 마스터 9–10</button><span style="flex:1"></span><span class="eyebrow" id="clearInfo" style="align-self:center">CLEARED 0 / 30</span></div>
+    <div class="chips" id="chips"><button class="chip active" data-f="all">? 30怨?/button><button class="chip" data-f="1">???Ц 1??</button><button class="chip" data-f="2">??以 4??</button><button class="chip" data-f="3">??怨 7??</button><button class="chip" data-f="4">??留??9??0</button><span style="flex:1"></span><span class="eyebrow" id="clearInfo" style="align-self:center">CLEARED 0 / 30</span></div>
     <div class="stage-grid" id="stageGrid"></div>
   </section>
   <section class="controls">
     <div class="difficulty"><button class="diff" data-diff="easy">EASY</button><button class="diff active" data-diff="normal">NORMAL</button><button class="diff" data-diff="hard">HARD</button></div>
     <div class="opts">
-      <label>속도<select id="speed"><option value="1.9">느림</option><option value="1.5" selected>보통</option><option value="1.15">빠름</option></select></label>
-      <label>싱크<input type="range" id="sync" min="-150" max="150" step="5" value="0"><span id="syncVal">0ms</span></label>
-      <label>볼륨<input type="range" id="vol" min="0" max="100" value="80"></label>
-      <button class="quiet" id="previewBtn">♪ 미리듣기</button>
-      <button class="play" id="playBtn">▶ START</button>
+      <label>?<select id="speed"><option value="1.9">?┝</option><option value="1.5" selected>蹂</option><option value="1.15">鍮</option></select></label>
+      <label>?<input type="range" id="sync" min="-150" max="150" step="5" value="0"><span id="syncVal">0ms</span></label>
+      <label>蹂ⅷ<input type="range" id="vol" min="0" max="100" value="80"></label>
+      <button class="quiet" id="previewBtn">??誘━?ｊ</button>
+      <button class="play" id="playBtn">??START</button>
     </div>
   </section>
   <section class="board">
-    <canvas class="arena" id="arena" aria-label="리듬 게임 화면"></canvas>
-    <div class="board-top"><span id="trackLabel"></span><span id="progressLabel">D F J K / ← ↓ ↑ →</span></div>
+    <canvas class="arena" id="arena" aria-label="由щ 寃 ?㈃"></canvas>
+    <div class="board-top"><span id="trackLabel"></span><span id="progressLabel">D F J K / ????????/span></div>
     <div class="overlay" id="overlay"><div class="card"><div class="tag" id="ovTag"></div><h2 id="ovTitle"></h2><div class="rank-big" id="ovRank"></div><p id="ovCopy"></p><div class="btns" id="ovBtns"></div></div></div>
   </section>
-  <section class="stats"><div class="stat"><label>SCORE</label><strong id="score">0000000</strong></div><div class="stat"><label>ACCURACY</label><strong id="accuracy">100.0%</strong></div><div class="stat"><label>COMBO</label><strong id="combo">0</strong></div><div class="stat"><label>MAX COMBO / BEST</label><strong class="cyan" id="rank">0 / —</strong></div></section>
-  <div class="touch-controls" id="touchControls"><button class="touch-lane" data-lane="0">←</button><button class="touch-lane" data-lane="1">↓</button><button class="touch-lane" data-lane="2">↑</button><button class="touch-lane" data-lane="3">→</button></div>
-  <footer class="foot"><span>입력: <b class="keycap">D F J K</b> / <b class="keycap">← ↓ ↑ →</b> · 긴 노트는 끝까지 누르기 · <b class="keycap">Space/Enter</b> 시작 · <b class="keycap">Esc</b> 일시정지</span><span>멜로디는 직접 만든 간략 편곡(퍼블릭 도메인 작품) · 헤드폰 권장</span></footer>
+  <section class="stats"><div class="stat"><label>SCORE</label><strong id="score">0000000</strong></div><div class="stat"><label>ACCURACY</label><strong id="accuracy">100.0%</strong></div><div class="stat"><label>COMBO</label><strong id="combo">0</strong></div><div class="stat"><label>MAX COMBO / BEST</label><strong class="cyan" id="rank">0 / ??/strong></div></section>
+  <div class="touch-controls" id="touchControls"><button class="touch-lane" data-lane="0">??/button><button class="touch-lane" data-lane="1">??/button><button class="touch-lane" data-lane="2">??/button><button class="touch-lane" data-lane="3">??/button></div>
+  <footer class="foot"><span>?: <b class="keycap">D F J K</b> / <b class="keycap">????????/b>  湲?????吏 ?Ⅴ湲? <b class="keycap">Space/Enter</b> ?  <b class="keycap">Esc</b> ???</span><span>硫? 吏 留 媛 ?(?由?????)  ?ㅻ??沅</span></footer>
 </main>
 <script>
 (()=>{"use strict";
 //#region logic
 const NOTE_PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const hz=m=>440*Math.pow(2,(m-69)/12);
-// 악보 표기: 음이름+옥타브[:배수], r[:배수]=쉼표, @단위=기본 길이(박), (…)xN 반복, !음=강조(보스 타격)
+// ? ?: ?由??ν?釉?:諛], r[:諛]=?, @?⑥=湲 湲(諛?, (??xN 諛, !??媛“(蹂 ?寃?
 const STAGES=[
 {t:'Ah! vous dirai-je, Maman',c:'W. A. Mozart',e:'CLASSICAL',bpm:92,bt:4,col:'#5af4e5',lead:'bell',style:'block',drums:'',ch:'C F F G C G C G C F F C',
  mel:'@1 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:4'},
-{t:'Ode to Joy',c:'L. v. Beethoven · Symphony No.9',e:'ROMANTIC',bpm:100,bt:4,col:'#ffe36e',lead:'violin',style:'march',drums:'soft',ch:'C C C G C C G C G C G C C G C C',
+{t:'Ode to Joy',c:'L. v. Beethoven  Symphony No.9',e:'ROMANTIC',bpm:100,bt:4,col:'#ffe36e',lead:'violin',style:'march',drums:'soft',ch:'C C C G C C G C G C G C C G C C',
  mel:'@1 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2 D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:4'},
-{t:'Surprise Symphony',c:'F. J. Haydn · No.94',e:'CLASSICAL',bpm:108,bt:2,col:'#92fa8b',lead:'flute',style:'march',drums:'soft',ch:'C C C C G G G G',
+{t:'Surprise Symphony',c:'F. J. Haydn  No.94',e:'CLASSICAL',bpm:108,bt:2,col:'#92fa8b',lead:'flute',style:'march',drums:'soft',ch:'C C C C G G G G',
  mel:'@1 (C4 C4 E4 E4 G4 G4 E4:2 F4 F4 D4 D4 B3 B3 G3:2)x2 C4 C4 E4 E4 G4 G4 E4:2 F4 F4 D4 D4 B3 B3 !G4:2 r:2 !C5:4'},
 {t:'Minuet in G',c:'C. Petzold (J. S. Bach)',e:'BAROQUE',bpm:116,bt:3,col:'#ffb36b',lead:'harpsi',style:'waltz',drums:'',ch:'G G C G C G D G G G C G C G D G',
  mel:'@1 D5 @.5 G4 A4 B4 C5 @1 D5 G4 G4 E5 @.5 C5 D5 E5 F#5 @1 G5 G4 G4 C5 @.5 D5 C5 B4 A4 @1 B4 @.5 C5 B4 A4 G4 @1 F#4 @.5 G4 A4 B4 G4 @1 A4:3 D5 @.5 G4 A4 B4 C5 @1 D5 G4 G4 E5 @.5 C5 D5 E5 F#5 @1 G5 G4 G4 C5 @.5 D5 C5 B4 A4 @1 B4 @.5 C5 B4 A4 G4 @1 A4 @.5 B4 A4 F#4 A4 @1 G4:3'},
@@ -116,49 +116,49 @@ const STAGES=[
  mel:'@.5 C4 E4 G4 C5 E5 G4 C5 E5 C4 D4 A4 D5 F5 A4 D5 F5 B3 D4 G4 D5 F5 G4 D5 F5 C4 E4 G4 C5 E5 G4 C5 E5 C4 E4 A4 E5 A5 A4 E5 A5 C4 D4 F#4 A4 D5 F#4 A4 D5 B3 D4 G4 D5 G5 G4 D5 G5 B3 C4 E4 G4 C5 E4 G4 C5 A3 C4 E4 G4 C5 E4 G4 C5 D3 A3 D4 F#4 C5 D4 F#4 C5 G3 B3 D4 G4 B4 D4 G4 B4 G3 Bb3 E4 G4 C#5 E4 G4 C#5 F3 A3 D4 A4 D5 D4 A4 D5 F3 Ab3 D4 F4 B4 D4 F4 B4 E3 G3 C4 G4 C5 C4 G4 C5 E3 F3 A3 C4 F4 A3 C4 F4 @1 C5:4'},
 {t:"Brahms' Lullaby",c:'J. Brahms',e:'ROMANTIC',bpm:76,bt:3,col:'#ff9bb3',lead:'bell',style:'waltz',drums:'',ch:'C C G C C F C G C C G C',
  mel:'@.5 E4 E4 @1 G4:2 @.5 E4 E4 @1 G4:2 @.5 E4 G4 @1 C5:2 @.5 B4 A4 @1 A4:2 @.5 G4 A4 @1 F4:2 @.5 D4 E4 @1 F4:2 @.5 D4 E4 @1 G4:2 @.5 E4 E4 @1 G4:2 @.5 E4 E4 @1 G4:2 @.5 E4 G4 @1 C5:2 @.5 B4 A4 @1 A4:2 @.5 G4 A4 @1 C5:2 @.5 B4 D5 @1 C5:3'},
-{t:'Für Elise',c:'L. v. Beethoven',e:'CLASSICAL',bpm:74,bt:1.5,off:.5,col:'#ff4e91',lead:'piano',style:'waltz',drums:'',ch:'Am Am E Am Am Am E Am C G Am E Am Am E Am Am Am E Am',
+{t:'Fr Elise',c:'L. v. Beethoven',e:'CLASSICAL',bpm:74,bt:1.5,off:.5,col:'#ff4e91',lead:'piano',style:'waltz',drums:'',ch:'Am Am E Am Am Am E Am C G Am E Am Am E Am Am Am E Am',
  mel:'@.25 E5 D#5 E5 D#5 E5 B4 D5 C5 A4:2 r C4 E4 A4 B4:2 r E4 G#4 B4 C5:2 r E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4:2 r C4 E4 A4 B4:2 r E4 C5 B4 A4:4 r:2 r:1 B4 C5 D5 E5:3 G4 F5 E5 D5:3 F4 E5 D5 C5:3 E4 D5 C5 B4:2 r E4 E5 r E5 E5 E6 r D#5 E5 r D#5 E5 D#5 E5 B4 D5 C5 A4:2 r C4 E4 A4 B4:2 r E4 C5 B4 A4:6'},
-{t:'Eine kleine Nachtmusik',c:'W. A. Mozart · K.525',e:'CLASSICAL',bpm:126,bt:4,col:'#a78bfa',lead:'violin',style:'march',drums:'soft',ch:'G G D D G G D G G G D D G G D G',
+{t:'Eine kleine Nachtmusik',c:'W. A. Mozart  K.525',e:'CLASSICAL',bpm:126,bt:4,col:'#a78bfa',lead:'violin',style:'march',drums:'soft',ch:'G G D D G G D G G G D D G G D G',
  mel:'@.5 G4 r D5 r G4 r D5 r G4 D5 G4 B4 D5:4 C5 r A4 r C5 r A4 r C5 A4 F#4 A4 D5:4 B4 r G4 r B4 r G4 r B4 G4 D4 G4 B4:4 A4 r F#4 r A4 r F#4 r A4 F#4 D4 F#4 A4:4 G4 r D5 r G4 r D5 r G4 D5 G4 B4 D5:4 C5 r A4 r C5 r A4 r C5 A4 F#4 A4 D5:4 G5 D5 B4 D5 G4:6 r:2'},
-{t:'Moonlight Sonata, 1st mov.',c:'L. v. Beethoven · Op.27 No.2',e:'CLASSICAL',bpm:58,bt:4,col:'#6f8cff',lead:'piano',style:'pad',drums:'',ch:'C#m B A F#m C#m G#7 C#m C#m',
+{t:'Moonlight Sonata, 1st mov.',c:'L. v. Beethoven  Op.27 No.2',e:'CLASSICAL',bpm:58,bt:4,col:'#6f8cff',lead:'piano',style:'pad',drums:'',ch:'C#m B A F#m C#m G#7 C#m C#m',
  mel:'@1/3 (G#3 C#4 E4)x8 (A3 C#4 E4)x4 (A3 D#4 F#4)x4 (G#3 C#4 E4)x4 (G#3 C4 D#4)x4 (G#3 C#4 E4)x4 @1 G#3:4'},
-{t:'Gymnopédie No.1',c:'E. Satie',e:'MODERN',bpm:64,bt:3,col:'#7fd1c1',lead:'piano',style:'pad',drums:'',ch:'G D G D G D G D Em D G D',
+{t:'Gymnopdie No.1',c:'E. Satie',e:'MODERN',bpm:64,bt:3,col:'#7fd1c1',lead:'piano',style:'pad',drums:'',ch:'G D G D G D G D Em D G D',
  mel:'@1 F#5:2 A5 G5:2 F#5 C#5 B4 C#5 D5:2 A4 F#5:2 A5 G5:2 F#5 C#5 B4 C#5 D5:3 C#5:2 B4 A4:2 F#4 F#4:2 A4 C#5 B4 A4 F#5:2 A5 G5:2 F#5 C#5 B4 C#5 D5:3'},
-{t:'Morning Mood',c:'E. Grieg · Peer Gynt',e:'ROMANTIC',bpm:78,bt:3,col:'#ffd27f',lead:'flute',style:'pad',drums:'',ch:'E E B B E A E B E E B E',
+{t:'Morning Mood',c:'E. Grieg  Peer Gynt',e:'ROMANTIC',bpm:78,bt:3,col:'#ffd27f',lead:'flute',style:'pad',drums:'',ch:'E E B B E A E B E E B E',
  mel:'@1 E5:2 C#5 B4:2 G#4 E4 G#4 B4 C#5:2 B4 E5:2 C#5 B4:2 G#4 B4 G#4 E4:3 G#5:2 E5 C#5:2 B4 G#4 B4 C#5 E5:2 C#5 B4:3 E5:2 C#5 B4:2 G#4 E4 G#4 B4 C#5:2 B4 G#4 B4 E4:3'},
 {t:'Swan Lake Theme',c:'P. I. Tchaikovsky',e:'ROMANTIC',bpm:72,bt:4,col:'#b9d8ff',lead:'strings',style:'pad',drums:'',ch:'Bm Bm F#7 Bm Em Bm F#7 Bm',
  mel:'@1 B4:2 F#5:2 E5 D5 C#5 D5 B4:4 B4:2 F#5:2 E5 F#5 G5 F#5 D5:4 D5:2 A5:2 G5 F#5 E5 F#5 D5:4 E5:2 G5:2 F#5 E5 D5 C#5 B4:4'},
 {t:'Ave Maria',c:'F. Schubert',e:'ROMANTIC',bpm:62,bt:4,col:'#ffc4e1',lead:'violin',style:'arp',drums:'',ch:'C C F C G C F C Am F G C',
  mel:'@1 G4:1.5 C5:.5 E5:2 D5:1.5 C5:.5 B4:2 A4:1.5 D5:.5 F5:2 E5:1.5 D5:.5 C5:2 G4:1.5 C5:.5 E5:2 G5:1.5 E5:.5 D5:2 C5:1.5 D5:.5 E5:2 D5:1 C5:1 C5:4'},
-{t:'Symphony No.5 "Fate"',c:'L. v. Beethoven · Op.67',e:'ROMANTIC',bpm:112,bt:2,col:'#ff6d5a',lead:'brass',style:'block',drums:'rock',ch:'Cm Cm Cm Cm Cm Cm G G Cm Cm Cm Cm Fm Fm G G',
+{t:'Symphony No.5 "Fate"',c:'L. v. Beethoven  Op.67',e:'ROMANTIC',bpm:112,bt:2,col:'#ff6d5a',lead:'brass',style:'block',drums:'rock',ch:'Cm Cm Cm Cm Cm Cm G G Cm Cm Cm Cm Fm Fm G G',
  mel:'@.5 r G4 G4 G4 Eb4:6 r F4 F4 F4 D4:6 r G4 G4 G4 Eb4:2 r Ab4 Ab4 Ab4 F4:2 r Bb4 Bb4 Bb4 G4:2 !C5:2 r:2 r G5 G5 G5 Eb5:6 r F5 F5 F5 D5:6 r G5 G5 G5 Eb5:2 r Ab5 Ab5 Ab5 F5:2 r Bb5 Bb5 Bb5 G5:2 C5:8'},
-{t:'Symphony No.40, 1st mov.',c:'W. A. Mozart · K.550',e:'CLASSICAL',bpm:132,bt:4,col:'#ff8a8a',lead:'violin',style:'pulse',drums:'',ch:'Gm Gm D7 Gm Gm Gm D7 Gm',
+{t:'Symphony No.40, 1st mov.',c:'W. A. Mozart  K.550',e:'CLASSICAL',bpm:132,bt:4,col:'#ff8a8a',lead:'violin',style:'pulse',drums:'',ch:'Gm Gm D7 Gm Gm Gm D7 Gm',
  mel:'@.5 r:2 (Eb5 D5 D5:2)x3 Bb4:2 A4 A4:2 Bb4:2 G4:2 G4:4 r:2 (Eb5 D5 D5:2)x3 Bb5:2 A5 A5:2 Bb5:2 G5:2 G5:4 r:2 D5 D5 D5 Eb5:2 C5 C5 C5 D5:2 Bb4 Bb4 Bb4 C5 A4 A4 A4 Bb4:2 G4:4'},
-{t:'Funeral March',c:'F. Chopin · Op.35',e:'ROMANTIC',bpm:64,bt:4,col:'#9a9db8',lead:'organ',style:'march',drums:'march',ch:'Bbm Bbm Gb Bbm Bbm Bbm F Bbm',
+{t:'Funeral March',c:'F. Chopin  Op.35',e:'ROMANTIC',bpm:64,bt:4,col:'#9a9db8',lead:'organ',style:'march',drums:'march',ch:'Bbm Bbm Gb Bbm Bbm Bbm F Bbm',
  mel:'@1 Bb4 Bb4:.75 Bb4:.25 Bb4 Bb4 Db5:1.5 Cb5:.5 Cb5 Bb4:.75 Bb4:.25 Bb4:1.5 A4:.5 Bb4:2 Bb4 Bb4:.75 Bb4:.25 Bb4 Bb4 Db5:1.5 Cb5:.5 Cb5 Bb4:.75 Bb4:.25 Bb4:1.5 A4:.5 Bb4:2 Gb5:2 F5 Eb5 Db5:2 Eb5 F5 Bb4:4'},
-{t:'Spring (The Four Seasons)',c:'A. Vivaldi · RV 269',e:'BAROQUE',bpm:118,bt:4,col:'#7be39a',lead:'violin',style:'pulse',drums:'',ch:'E E B E A E B E',
+{t:'Spring (The Four Seasons)',c:'A. Vivaldi  RV 269',e:'BAROQUE',bpm:118,bt:4,col:'#7be39a',lead:'violin',style:'pulse',drums:'',ch:'E E B E A E B E',
  mel:'@.5 E5:2 G#5 G#5 G#5 F#5 E5:2 F#5:2 A5 A5 A5 G#5 F#5:2 G#5:2 B5 B5 B5 A5 G#5:2 A5 G#5 F#5 E5 D#5 E5 F#5 G#5 E5:2 G#5 G#5 G#5 F#5 E5:2 F#5:2 A5 A5 A5 G#5 F#5:2 G#5 A5 B5 A5 G#5 F#5 E5 D#5 E5:6 r:2'},
-{t:'Habanera',c:'G. Bizet · Carmen',e:'ROMANTIC',bpm:100,bt:2,col:'#ff5a7a',lead:'flute',style:'march',drums:'',ch:'Dm Dm A7 Dm Dm Dm A7 Dm',
+{t:'Habanera',c:'G. Bizet  Carmen',e:'ROMANTIC',bpm:100,bt:2,col:'#ff5a7a',lead:'flute',style:'march',drums:'',ch:'Dm Dm A7 Dm Dm Dm A7 Dm',
  mel:'@1 D5:1.5 D5:.5 C#5:.5 C5:.5 B4:.5 Bb4:.5 A4:1.5 A4:.5 G#4:.5 G4:.5 F#4:.5 F4:.5 E4:1.5 E4:.5 F4 G4 A4:2 r:.5 D5:1.5 D5:.5 C#5:.5 C5:.5 B4:.5 Bb4:.5 A4:1.5 A4:.5 G#4:.5 G4:.5 F#4:.5 F4:.5 E4:.5 F4:.5 E4 D4:3 r:1'},
 {t:'The Blue Danube',c:'J. Strauss II',e:'ROMANTIC',bpm:124,bt:3,col:'#6fc5ff',lead:'strings',style:'waltz',drums:'',ch:'D D A7 A7 A7 A7 D D D D A7 A7 A7 D D D',
  mel:'@1 D4 F#4 A4:2 A4 A4:2 A4 F#4 F#4:2 F#4 F#4:2 F#4 D4 D4:2 D4 D4:2 D4 A3 A3:2 A3 A3:2 D4 F#4 A4:2 A4 A4:2 A4 F#5 F#5:2 F#5 F#5:2 F#5 E5 E5:2 E5 C#5 C#5:2 D5:3 D4 F#4 A4:2 A4 A4:2 A4 F#4 F#4:2 F#4 F#4:2 F#4 D5:3'},
 {t:'Hungarian Dance No.5',c:'J. Brahms',e:'ROMANTIC',bpm:140,bt:2,col:'#ff9f40',lead:'violin',style:'march',drums:'march',ch:'Gm Gm D7 D7 Gm Gm D7 Gm',
  mel:'@.5 D5 G5:2 F#5 G5 A5:2 Bb5:3 A5 G5 F#5 G5:2 D5:2 D5 G5:2 F#5 G5 A5:2 Bb5:3 A5 G5 F#5 D5:6 r:2 D6:3 C6 Bb5 A5 G5:2 Bb5:2 A5:2 G5 F#5 D5:2 D5 G5:2 F#5 G5 A5:2 Bb5:3 A5 G5 F#5 G5:4'},
-{t:'Rondo alla Turca',c:'W. A. Mozart · K.331',e:'CLASSICAL',bpm:128,bt:2,col:'#ffd23f',lead:'piano',style:'march',drums:'march',ch:'Am Am E Am Am Am E Am Am E Am A Am E Am Am',
+{t:'Rondo alla Turca',c:'W. A. Mozart  K.331',e:'CLASSICAL',bpm:128,bt:2,col:'#ffd23f',lead:'piano',style:'march',drums:'march',ch:'Am Am E Am Am Am E Am Am E Am A Am E Am Am',
  mel:'@.5 (B4 A4 G#4 A4 C5:2 D5 C5 B4 C5 E5:2 F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6:2 A5:2 C6:2 B5 A5 G5 A5:2 B5 A5 G5 A5 F5:2 E5:2)x1 B4 A4 G#4 A4 C5:2 D5 C5 B4 C5 E5:2 F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6:2 A5:2 C6:2 B5 A5 G5 A5 F5 E5 D5 C5 B4:2 A4:4'},
 {t:'Can-Can (Galop infernal)',c:'J. Offenbach',e:'ROMANTIC',bpm:150,bt:2,col:'#ff4d6d',lead:'brass',style:'march',drums:'dance',ch:'C C G G C C G C C F C G C F G C',
  mel:'@.5 (G4 G4 C5:2 C5 C5 E5:2 E5 E5 D5:2 B4:2 C5 C5 E5 E5 G5:2 G5 G5 F5:2 D5:2 E5 E5 D5 D5 C5:2)x2 G5 G5 G5:2 G5 F5 E5 D5 C5:4'},
 {t:'William Tell, Finale',c:'G. Rossini',e:'ROMANTIC',bpm:164,bt:2,col:'#ffcf4d',lead:'brass',style:'pulse',drums:'rock',ch:'E E E B7 E E B7 E',
  mel:'@.5 (B4 B4 B4:2)x2 E5 E5 E5:2 G#5 G#5 G#5:2 (B5 B5 B5:2)x2 G#5 G#5 G#5:2 E5 E5 E5:2 (B4 B4 B4:2)x2 E5 E5 E5:2 G#5 G#5 G#5:2 B5 A5 G#5 F#5 E5:2 E5 G#5 B5 E6:4'},
-{t:'Toccata and Fugue in D minor',c:'J. S. Bach · BWV 565',e:'BAROQUE',bpm:104,bt:4,col:'#9d7bff',lead:'organ',style:'block',drums:'',ch:'Dm Dm Dm Dm Gm Dm A Dm Dm Gm A Dm',
+{t:'Toccata and Fugue in D minor',c:'J. S. Bach  BWV 565',e:'BAROQUE',bpm:104,bt:4,col:'#9d7bff',lead:'organ',style:'block',drums:'',ch:'Dm Dm Dm Dm Gm Dm A Dm Dm Gm A Dm',
  mel:'@.25 A5 G5 A5:6 r:4 G5 F5 E5 D5 C#5:2 D5:12 r:4 A4 G4 A4:6 r:4 G4 F4 E4 D4 C#4:2 D4:12 @.5 D5 F5 A5 D6 C6 Bb5 A5 G5 F5 E5 D5 C#5 D5 F5 A5 F5 E5 G5 Bb5 G5 F5 A5 D6 A5 G5 Bb5 E6 Bb5 A5 D6 F6 D6 !D5:8'},
-{t:'In the Hall of the Mountain King',c:'E. Grieg · Peer Gynt',e:'ROMANTIC',bpm:132,bt:4,col:'#ff7b3d',lead:'strings',style:'pulse',drums:'march',ch:'Bm Bm Bm Bm Bm Bm Bm F#',
+{t:'In the Hall of the Mountain King',c:'E. Grieg  Peer Gynt',e:'ROMANTIC',bpm:132,bt:4,col:'#ff7b3d',lead:'strings',style:'pulse',drums:'march',ch:'Bm Bm Bm Bm Bm Bm Bm F#',
  mel:'@.5 B3 C#4 D4 E4 F#4 D4 F#4:3 F4 C#4 F4:3 E4 C4 E4:3 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4:3 @.4 B3 C#4 D4 E4 F#4 D4 F#4:3 F4 C#4 F4:3 E4 C4 E4:3 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4:3 @.3 B3 C#4 D4 E4 F#4 D4 F#4:3 F4 C#4 F4:3 E4 C4 E4:3 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4:3 @.22 B3 C#4 D4 E4 F#4 D4 F#4:3 F4 C#4 F4:3 E4 C4 E4:3 B3 C#4 D4 E4 F#4 D4 F#4 B4 A4 F#4 D4 F#4 A4:3 !B4:8'},
 {t:'Ride of the Valkyries',c:'R. Wagner',e:'ROMANTIC',bpm:146,bt:4,col:'#ff3d6e',lead:'brass',style:'pulse',drums:'rock',ch:'Bm Bm F#m F#m Bm Bm Em F#',
  mel:'@.5 (F#4:1.5 B4 D5:2 B4:1.5 D5 F#5:2)x2 (F#5:1.5 E5 D5:2 B4:1.5 D5 F#5:2)x2 B5:1.5 A5 G5:2 F#5:1.5 E5 D5:2 (D5:1.5 B4 F#4:2)x2 !B4:8'},
-{t:'Summer: Presto',c:'A. Vivaldi · RV 315',e:'BAROQUE',bpm:150,bt:4,col:'#ff5d5d',lead:'violin',style:'pulse',drums:'rock',ch:'Gm Gm Cm D Gm Gm D Gm',
+{t:'Summer: Presto',c:'A. Vivaldi  RV 315',e:'BAROQUE',bpm:150,bt:4,col:'#ff5d5d',lead:'violin',style:'pulse',drums:'rock',ch:'Gm Gm Cm D Gm Gm D Gm',
  mel:'@.25 (G4 G4 G4 G4 D5 D5 D5 D5 Bb4 Bb4 Bb4 Bb4 G5 G5 G5 G5)x1 (G5 F#5 G5 D5 Bb4 D5 G5 F#5 G5 D5 Bb4 D5 G5 Bb5 A5 G5 F#5 G5 A5 D5 F#5 A5 D6 C6 Bb5 A5 G5 F#5 G5 D5)x2 (Bb5 A5 G5 F#5 G5 A5 Bb5 A5 G5 F#5 G5 A5 Bb5 D6 Bb5 G5)x2 !G5:8'},
-{t:'Moonlight Sonata, 3rd mov.',c:'L. v. Beethoven · Op.27 No.2',e:'CLASSICAL',bpm:84,bt:4,col:'#4d7bff',lead:'piano',style:'pulse',drums:'rock',ch:'C#m C#m G#7 C#m C#m F#m G#7 C#m',
+{t:'Moonlight Sonata, 3rd mov.',c:'L. v. Beethoven  Op.27 No.2',e:'CLASSICAL',bpm:84,bt:4,col:'#4d7bff',lead:'piano',style:'pulse',drums:'rock',ch:'C#m C#m G#7 C#m C#m F#m G#7 C#m',
  mel:'@.25 (G#3 C#4 E4 G#4 C#5 E5 G#5 E5 C#5 G#4 E4 C#4 G#3 C#4 E4 G#4)x2 (G#3 B#3 D#4 G#4 B#4 D#5 G#5 D#5 B#4 G#4 D#4 B#3 G#3 B#3 D#4 G#4)x2 (G#3 C#4 E4 G#4 C#5 E5 G#5 E5 C#5 G#4 E4 C#4 G#3 C#4 E4 G#4)x2 (A3 C#4 F#4 A4 C#5 F#5 A5 F#5 C#5 A4 F#4 C#4 A3 C#4 F#4 A4)x2 (G#3 B#3 D#4 G#4 B#4 D#5 G#5 D#5 B#4 G#4 D#4 B#3)x2 G#4 C#5 E5 G#5 C#6:4 !C#4:8'},
 {t:'Flight of the Bumblebee',c:'N. Rimsky-Korsakov',e:'ROMANTIC',bpm:140,bt:4,col:'#ffe600',lead:'violin',style:'pulse',drums:'dance',ch:'Am E Am E Am Dm E Am',
  mel:'@.25 (E5 D#5 D5 C#5 D5 D#5 D5 C#5 C5 B4 C5 C#5 C5 B4 A#4 A4 G#4 A4 A#4 A4 G#4 G4 F#4 G4)x1 (E5 D#5 D5 C#5 D5 D#5 D5 C#5 C5 B4 C5 C#5 C5 B4 A#4 A4 A5 G#5 G5 F#5 G5 G#5 G5 F#5 F5 E5 F5 F#5 F5 E5 D#5 D5 C#5 D5 D#5 D5 C#5 C5 B4 C5 B4 A#4 A4)x2 (A4 C5 E5 A5 E5 C5 A4 C5 E5 A5 E5 C5 B4 D5 G#5 B5 G#5 D5 B4 D5 G#5 B5 G#5 D5)x2 !A5:8'}
@@ -172,7 +172,7 @@ function parseMelody(src){
     let m=tok.match(/^r(?::([\d./]+))?$/);
     if(m){t+=u*(m[1]?num(m[1]):1);continue}
     m=tok.match(/^(!?)([A-G])([#b]?)(-?\d)(?::([\d./]+))?$/);
-    if(!m)throw new Error('악보 오류: '+tok);
+    if(!m)throw new Error('? ?ㅻ: '+tok);
     const d=u*(m[5]?num(m[5]):1);
     ev.push({t,d,midi:12*(+m[4]+1)+NOTE_PC[m[2]]+(m[3]==='#'?1:m[3]==='b'?-1:0),accent:!!m[1]});
     t+=d;
@@ -181,7 +181,7 @@ function parseMelody(src){
 }
 const CH_IV={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim:[0,3,6]};
 function chordInfo(n){const m=n.match(/^([A-G])([#b]?)(.*)$/);return{pc:(NOTE_PC[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12,iv:CH_IV[m[3]]||CH_IV['']}}
-// 반주·드럼 생성 (단위: 박)
+// 諛＜? ? (?⑥: 諛?
 function genBacking(st,total){
   const acc=[],drm=[],bt=st.bt,cb=st.cb||bt,off=st.off||0,chs=st.ch.split(/\s+/);
   for(let t=off,i=0;t<total-.01;t+=cb,i++){
@@ -217,7 +217,7 @@ function getSong(st){
   const total=Math.ceil(m.total)+2,b=genBacking(st,total);
   return songCache[st.t]={melody:m.events,total,spb:60/st.bpm,acc:b.acc,drm:b.drm,length:total*60/st.bpm};
 }
-// 멜로디 → 4레인 차트 (같은 음높이는 같은 레인, 음역 분위수로 레인 분배)
+// 硫????4? 李⑦ (媛? ?? 媛? ?, ? 遺? ? 遺)
 const MIN_GAP={easy:.46,normal:.27,hard:.1};
 const chartCache={};
 function buildChart(st,diff){
@@ -244,7 +244,7 @@ function buildChart(st,diff){
     const downbeat=Math.abs((e.t/st.bt)-Math.round(e.t/st.bt))<1e-6&&e.t>0;
     if(e.accent||(diff==='hard'&&downbeat))out.push({t:e.t,lane:(lane+2)%4,hold:0});
   });
-  if(diff==='hard'){ // 멜로디가 비는 마디 첫 박에 베이스 탭 추가
+  if(diff==='hard'){ // 硫?? 鍮 留 泥?諛 踰????異?
     const have=new Set(out.map(n=>Math.round(n.t*4)));
     for(let b=0;b<song.total-2;b+=st.bt){if(!have.has(Math.round(b*4))&&b>0)out.push({t:b,lane:b/st.bt%2?0:1,hold:0})}
   }
@@ -252,7 +252,7 @@ function buildChart(st,diff){
   return chartCache[key]=out;
 }
 function nps(st,d){const n=buildChart(st,d),sp=getSong(st);return n.length/(((n[n.length-1].t-n[0].t)*sp.spb)||1)}
-// 난이도 = 노트 밀도 기반 점수 순위를 1~10별로 균등 배분 → 곡 순서도 쉬운 곡부터 정렬
+// ???= ? 諛??湲 ? ?瑜?1~10蹂 洹 諛 ??怨?????ъ 怨〓????
 STAGES.forEach(s=>{s.raw=nps(s,'hard')*.6+nps(s,'normal')*.4+(s.bpm>=140?.4:0)});
 STAGES.sort((a,b)=>a.raw-b.raw);
 STAGES.forEach((s,i)=>{s.stars=Math.ceil((i+1)/3);s.id='s'+(i+1)});
@@ -264,7 +264,7 @@ const Snd=(()=>{
   function ir(sec=2.6,decay=3){const n=ctx.sampleRate*sec|0,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b}
   function init(){
     if(!ctx){
-      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.reject(new Error('이 브라우저는 Web Audio를 지원하지 않습니다.'));
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.reject(new Error('??釉????Web Audio瑜?吏?吏 ??.'));
       ctx=new AC({latencyHint:'interactive'});
       master=ctx.createGain();master.gain.value=muted?0:volume;comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
       analyser=ctx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.75;
@@ -276,10 +276,9 @@ const Snd=(()=>{
       ctx.onstatechange=()=>onState(ctx.state);
       session();
     }
-    return ctx.resume().then(()=>{if(ctx.state!=='running')throw new Error('오디오가 시작되지 않았습니다(AudioContext: '+ctx.state+'). 브라우저의 사이트 소리 권한을 확인하세요.')});
+    return ctx.resume().then(()=>{if(ctx.state!=='running')throw new Error('?ㅻ?ㅺ? ??? ????AudioContext: '+ctx.state+'). 釉?????ъ???━ 沅??????')});
   }
-  function session(){ // 새 곡마다 새 버스를 만들어 이전 곡의 잔여음을 끊는다
-    const old=[leadBus,accBus,drmBus].filter(Boolean),now=ctx.currentTime;
+  function session(){ // ??怨〓????踰瑜?留??? 怨≪ ?? ???    const old=[leadBus,accBus,drmBus].filter(Boolean),now=ctx.currentTime;
     old.forEach(g=>{g.gain.cancelScheduledValues(now);g.gain.setTargetAtTime(0,now,.03);setTimeout(()=>{try{g.disconnect()}catch(e){}},600)});
     leadBus=ctx.createGain();accBus=ctx.createGain();drmBus=ctx.createGain();
     leadBus.gain.value=1;accBus.gain.value=.8;drmBus.gain.value=.9;
@@ -309,7 +308,7 @@ const Snd=(()=>{
     strings(){},
     stab(t,f,d,v,o){V.pluck(t,f,d,v,o)}
   };
-  // vibrato가 필요한 strings: 단순화를 위해 별도 구현 (detune LFO)
+  // vibrato媛 ???strings: ?⑥?? ? 蹂 援ы (detune LFO)
   V.strings=function(t,f,d,v,o,a=.09,r=.25,vb=true){const g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5000,f*5+800);env(g,t,v,a,d,r);lp.connect(g);g.connect(o);
     const end=t+d+r+.05,oscs=[-6,6].map(c=>{const os=ctx.createOscillator();os.type='sawtooth';os.frequency.value=f;os.detune.value=c;os.connect(lp);os.start(t);os.stop(end);return os});
     if(vb){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=5.3;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(9,t+.5);l.connect(lg);oscs.forEach(os=>lg.connect(os.detune));l.start(t);l.stop(end)}};
@@ -367,17 +366,17 @@ const LEAD=1.0,RANKS=['D','C','B','A','S'];
 let stage=STAGES[0],diff='normal',filter='all',state='idle',notes=[],lanes=[[],[],[],[]],ptr=[0,0,0,0],holdingNote=[null,null,null,null];
 let goTime=0,origin=0,travel=1.5,syncMs=0,score=0,combo=0,maxCombo=0,life=1,judged=0,weighted=0,perNote=1,judg,song=null;
 let down=[new Set(),new Set(),new Set(),new Set()],fx=[],popup=null,beamT=[0,0,0,0],shake=0,flash=0,resumeAt=0,previewTimer=0,previewing=false,lastFrame=performance.now();
-const symbols=Array.from({length:28},(_,i)=>({x:Math.random(),y:Math.random(),v:.01+Math.random()*.03,s:14+Math.random()*26,c:'♪♫♬♩'[i%4]}));
+const symbols=Array.from({length:28},(_,i)=>({x:Math.random(),y:Math.random(),v:.01+Math.random()*.03,s:14+Math.random()*26,c:'?も?р'[i%4]}));
 let save={};try{save=JSON.parse(localStorage.getItem('classicbeat.v1')||'{}')}catch(e){}
 const store=()=>{try{localStorage.setItem('classicbeat.v1',JSON.stringify(save))}catch(e){}};
 const best=(id,d)=>save[id]&&save[id][d];
 const bestRankAny=id=>{let r=-1;for(const d of['easy','normal','hard']){const b=best(id,d);if(b&&b.clear)r=Math.max(r,RANKS.indexOf(b.rank))}return r};
 
 function setStatus(msg,err=false,playing=false){const el=$('#audioStatus');el.querySelector('span').textContent=msg;el.classList.toggle('error',err);el.classList.toggle('playing',!err&&playing)}
-function showError(e){const m=e&&e.message||String(e);setStatus('오디오 오류 · '+m,true);$('#progressLabel').textContent='AUDIO ERROR'}
-Snd.onState=s=>{if(s!=='running'&&(state==='playing'||state==='countdown'))setStatus('오디오 '+s,s!=='suspended')};
+function showError(e){const m=e&&e.message||String(e);setStatus('?ㅻ???ㅻ  '+m,true);$('#progressLabel').textContent='AUDIO ERROR'}
+Snd.onState=s=>{if(s!=='running'&&(state==='playing'||state==='countdown'))setStatus('?ㅻ??'+s,s!=='suspended')};
 
-// ───────── 스테이지 선택 UI ─────────
+// ????????? ?ㅽ?? ? UI ?????????
 const inFilter=s=>filter==='all'||(filter==='1'&&s.stars<=3)||(filter==='2'&&s.stars>=4&&s.stars<=6)||(filter==='3'&&s.stars>=7&&s.stars<=8)||(filter==='4'&&s.stars>=9);
 function renderStages(){
   const grid=$('#stageGrid');grid.innerHTML='';
@@ -385,7 +384,7 @@ function renderStages(){
     if(!inFilter(s))return;
     const b=document.createElement('button');b.className='stage'+(s===stage?' selected':'');b.style.setProperty('--accent',s.col);b.dataset.id=s.id;
     const r=bestRankAny(s.id);
-    b.innerHTML=`<span class="num">STAGE ${String(i+1).padStart(2,'0')} · ${s.e}</span><span class="rank ${r>=0?'has':''}">${r>=0?RANKS[r]:'—'}</span><h3>${s.t}</h3><small>${s.c}</small><div class="stars">${Array.from({length:10},(_,k)=>`<i class="${k<s.stars?'on':''}"></i>`).join('')}</div><span class="bpm">${s.bpm} BPM</span>`;
+    b.innerHTML=`<span class="num">STAGE ${String(i+1).padStart(2,'0')}  ${s.e}</span><span class="rank ${r>=0?'has':''}">${r>=0?RANKS[r]:'??}</span><h3>${s.t}</h3><small>${s.c}</small><div class="stars">${Array.from({length:10},(_,k)=>`<i class="${k<s.stars?'on':''}"></i>`).join('')}</div><span class="bpm">${s.bpm} BPM</span>`;
     b.addEventListener('click',()=>selectStage(s));grid.appendChild(b);
   });
   const cleared=STAGES.filter(s=>bestRankAny(s.id)>=0).length;
@@ -396,14 +395,14 @@ function selectStage(s){
   stopPreview();if(state==='paused'||state==='ended')resetToIdle();
   stage=s;document.documentElement.style.setProperty('--accent',s.col);
   $$('.stage').forEach(el=>el.classList.toggle('selected',el.dataset.id===s.id));
-  $('#trackLabel').innerHTML=`${s.t.toUpperCase()}<br>${s.c} · ${s.bpm} BPM · ★${s.stars}`;
+  $('#trackLabel').innerHTML=`${s.t.toUpperCase()}<br>${s.c}  ${s.bpm} BPM  ??{s.stars}`;
   updateBestLabel();
 }
-function updateBestLabel(){const b=best(stage.id,diff);$('#rank').textContent=`${maxCombo} / ${b?b.rank+' '+String(b.score).padStart(7,'0'):'—'}`}
+function updateBestLabel(){const b=best(stage.id,diff);$('#rank').textContent=`${maxCombo} / ${b?b.rank+' '+String(b.score).padStart(7,'0'):'??}`}
 function setDiff(d){if(state==='playing'||state==='countdown')return;diff=d;$$('.diff').forEach(el=>el.classList.toggle('active',el.dataset.diff===d));updateBestLabel()}
 
-// ───────── 게임 흐름 ─────────
-// 오디오 시계는 계단식으로 갱신되므로 performance.now로 보간해 바가 매끄럽고 일정한 속도로 내려오게 한다
+// ????????? 寃 ? ?????????
+// ?ㅻ?????怨?濡?媛??濡?performance.now濡?蹂??諛? 留ㅻ? ????濡???ㅺ ?
 let clkA=0,clkP=0,clkInit=false;
 function songTime(){
   if(!Snd.ctx)return 0;
@@ -414,7 +413,7 @@ function songTime(){
   est=Math.abs(err)>.08?raw:est+err*.08;
   clkA=est;clkP=pn;return est+syncMs/1000;
 }
-function resetToIdle(){state='idle';$('#overlay').classList.remove('show');$('#playBtn').textContent='▶ START';$('#playBtn').classList.remove('running');$('#progressLabel').innerHTML='D F J K / ← ↓ ↑ →';Snd.stop();score=0;combo=0;maxCombo=0;life=1;judged=0;weighted=0;notes=[];updateStats()}
+function resetToIdle(){state='idle';$('#overlay').classList.remove('show');$('#playBtn').textContent='??START';$('#playBtn').classList.remove('running');$('#progressLabel').innerHTML='D F J K / ????????;Snd.stop();score=0;combo=0;maxCombo=0;life=1;judged=0;weighted=0;notes=[];updateStats()}
 async function startStage(){
   if(state==='playing'||state==='countdown'){pauseGame();return}
   if(state==='paused'){resumeGame();return}
@@ -431,35 +430,35 @@ async function startStage(){
   down.forEach(s=>s.clear());
   Snd.load(song,stage,origin);
   for(let i=0;i<3;i++)Snd.beep(now+.1+i,660,.14,.25);Snd.beep(now+3.1,1046,.35,.3);
-  state='countdown';$('#playBtn').textContent='Ⅱ PAUSE';$('#playBtn').classList.add('running');
-  setStatus('♪ '+stage.t+' · '+stage.c,false,true);$('#progressLabel').innerHTML='3초 뒤 시작 · 준비하세요<br>D F J K / ← ↓ ↑ →';
+  state='countdown';$('#playBtn').textContent='??PAUSE';$('#playBtn').classList.add('running');
+  setStatus('??'+stage.t+'  '+stage.c,false,true);$('#progressLabel').innerHTML='3珥????  以鍮?<br>D F J K / ????????;
   updateStats();
   if(innerWidth<900)$('.board').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function pauseGame(){
   if(state!=='playing'&&state!=='countdown')return;
   state='paused';Snd.suspend();down.forEach(s=>s.clear());
-  $('#playBtn').textContent='▶ RESUME';$('#playBtn').classList.remove('running');
-  showOverlay('PAUSED','일시정지','','',[['▶ 이어하기 (3초 후)',resumeGame,'play'],['↻ 처음부터',()=>{resetToIdle();startStage()},'ghost'],['✕ 나가기',resetToIdle,'ghost']]);
+  $('#playBtn').textContent='??RESUME';$('#playBtn').classList.remove('running');
+  showOverlay('PAUSED','???','','',[['???? (3珥???',resumeGame,'play'],['??泥遺??,()=>{resetToIdle();startStage()},'ghost'],['????湲?,resetToIdle,'ghost']]);
 }
 function resumeGame(){
   if(state!=='paused')return;
   $('#overlay').classList.remove('show');state='resuming';resumeAt=performance.now()+3000;
-  $('#playBtn').textContent='Ⅱ PAUSE';$('#playBtn').classList.add('running');
+  $('#playBtn').textContent='??PAUSE';$('#playBtn').classList.add('running');
 }
 function finish(failed){
   if(state==='ended')return;
-  state='ended';$('#playBtn').textContent='▶ START';$('#playBtn').classList.remove('running');
+  state='ended';$('#playBtn').textContent='??START';$('#playBtn').classList.remove('running');
   const acc=notes.length?weighted/notes.length*100:0,rank=failed?'F':acc>=95?'S':acc>=88?'A':acc>=75?'B':acc>=60?'C':'D';
   const sc=Math.round(score);Snd.sfx(failed?'fail':'clear');
   let isBest=false;
   if(!failed){const prev=best(stage.id,diff);save[stage.id]=save[stage.id]||{};if(!prev||sc>prev.score){save[stage.id][diff]={score:sc,acc,rank,clear:true};isBest=true}store();renderStages()}
-  setStatus('결과 · '+stage.t,false,false);
+  setStatus('寃  '+stage.t,false,false);
   const idx=STAGES.indexOf(stage),next=STAGES[idx+1];
   const fc=judg.MISS===0&&!failed;
-  showOverlay(failed?'STAGE FAILED':fc&&judg.GOOD===0&&judg.GREAT===0?'ALL PERFECT!':fc?'FULL COMBO!':'STAGE CLEAR',failed?'실패… 다시 도전!':stage.t,failed?'—':rank,
-    `${stage.c} · ${diff.toUpperCase()} · ★${stage.stars}<br>SCORE ${String(sc).padStart(7,'0')}${isBest?' · NEW BEST!':''} · ACC ${acc.toFixed(1)}%<br>${judg.PERFECT} PERFECT · ${judg.GREAT} GREAT · ${judg.GOOD} GOOD · ${judg.MISS} MISS<br>MAX COMBO ${maxCombo}`,
-    [['↻ 다시하기',()=>{resetToIdle();startStage()},'play'],...(next&&!failed?[['다음 곡 ▶',()=>{resetToIdle();selectStage(next);document.querySelector('.stage.selected')?.scrollIntoView({block:'nearest'});startStage()},'ghost']]:[]),['곡 선택',resetToIdle,'ghost']]);
+  showOverlay(failed?'STAGE FAILED':fc&&judg.GOOD===0&&judg.GREAT===0?'ALL PERFECT!':fc?'FULL COMBO!':'STAGE CLEAR',failed?'?ㅽ???ㅼ ?!':stage.t,failed?'??:rank,
+    `${stage.c}  ${diff.toUpperCase()}  ??{stage.stars}<br>SCORE ${String(sc).padStart(7,'0')}${isBest?'  NEW BEST!':''}  ACC ${acc.toFixed(1)}%<br>${judg.PERFECT} PERFECT  ${judg.GREAT} GREAT  ${judg.GOOD} GOOD  ${judg.MISS} MISS<br>MAX COMBO ${maxCombo}`,
+    [['???ㅼ?',()=>{resetToIdle();startStage()},'play'],...(next&&!failed?[['?ㅼ 怨???,()=>{resetToIdle();selectStage(next);document.querySelector('.stage.selected')?.scrollIntoView({block:'nearest'});startStage()},'ghost']]:[]),['怨??',resetToIdle,'ghost']]);
 }
 function showOverlay(tag,title,rank,copy,btns){
   $('#ovTag').textContent=tag;$('#ovTitle').textContent=title;$('#ovRank').textContent=rank;$('#ovRank').style.display=rank?'':'none';$('#ovCopy').innerHTML=copy;
@@ -467,7 +466,7 @@ function showOverlay(tag,title,rank,copy,btns){
   $('#overlay').classList.add('show');
 }
 
-// ───────── 판정 ─────────
+// ????????? ? ?????????
 function judgeName(a,d){const w=WIN[d];return a<=w[0]?'PERFECT':a<=w[1]?'GREAT':a<=w[2]?'GOOD':null}
 function laneX(l,p,g){return g.cx+(l-1.5)*g.lw*(g.s0+(1-g.s0)*p)}
 function geom(){const w=canvas.clientWidth,h=canvas.clientHeight;return{w,h,cx:w/2,lw:Math.min(92,w*.115),hitY:h*.82,topY:h*.05,s0:1}}
@@ -499,7 +498,7 @@ function releaseLane(lane,src){
   }
 }
 function updateStats(){
-  $('#score').textContent=String(Math.round(score)).padStart(7,'0');$('#combo').textContent=combo?combo+'×':'0';
+  $('#score').textContent=String(Math.round(score)).padStart(7,'0');$('#combo').textContent=combo?combo+'':'0';
   $('#accuracy').textContent=(judged?weighted/judged*100:100).toFixed(1)+'%';updateBestLabel();
 }
 function update(t){
@@ -511,10 +510,10 @@ function update(t){
   }
   if(t>origin+song.length-.5&&notes.every(n=>n.st!==0))finish(false);
   const rem=Math.max(0,song.length-(t-origin));
-  $('#progressLabel').innerHTML=`${Math.floor(Math.max(0,t-origin))}s / ${Math.floor(song.length)}s<br>${stage.bpm} BPM · ${diff.toUpperCase()} · ${Math.round(life*100)}% LIFE`;
+  $('#progressLabel').innerHTML=`${Math.floor(Math.max(0,t-origin))}s / ${Math.floor(song.length)}s<br>${stage.bpm} BPM  ${diff.toUpperCase()}  ${Math.round(life*100)}% LIFE`;
 }
 
-// ───────── 렌더링 ─────────
+// ????????? ?留??????????
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0)}
 function mix(hex,k){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return`rgb(${r*k|0},${g*k|0},${b*k|0})`}
 function drawBackground(g,t){
@@ -576,9 +575,9 @@ function draw(dt){
   drawBackground(g,performance.now()/1000);
   const active=state!=='idle';drawHighway(g,t,active);drawFx(g,dt);drawHud(g,t,active);
   if(flash>0){cx.fillStyle=`rgba(255,60,110,${flash*.12})`;cx.fillRect(0,0,g.w,g.h);flash=Math.max(0,flash-dt*2.5)}
-  if(state==='idle'){cx.textAlign='center';cx.font="900 40px 'Barlow Condensed','Noto Sans KR',sans-serif";cx.fillStyle='#fff';cx.fillText(stage.t,g.cx,g.h*.38);cx.font="500 13px 'DM Mono',monospace";cx.fillStyle='#b7bacb';cx.fillText(stage.c+'  ·  '+stage.bpm+' BPM  ·  ★'+stage.stars,g.cx,g.h*.38+28);cx.fillStyle=stage.col;cx.fillText('▶ START 를 누르면 3초 카운트다운 후 시작합니다',g.cx,g.h*.38+64)}
-  else if(state==='countdown'){const rem=goTime-Snd.ctx.currentTime;if(rem>0){const n=Math.ceil(rem);bigText(g,String(n),'READY · 손가락을 D F J K 에 올려 두세요',1-(n-rem))}else if(rem>-.6)bigText(g,'GO!','',1+rem/.6)}
-  else if(state==='resuming'){const rem=(resumeAt-performance.now())/1000;if(rem>0){const n=Math.ceil(rem);bigText(g,String(n),'다시 시작합니다',1-(n-rem))}}
+  if(state==='idle'){cx.textAlign='center';cx.font="900 40px 'Barlow Condensed','Noto Sans KR',sans-serif";cx.fillStyle='#fff';cx.fillText(stage.t,g.cx,g.h*.38);cx.font="500 13px 'DM Mono',monospace";cx.fillStyle='#b7bacb';cx.fillText(stage.c+'    '+stage.bpm+' BPM    ??+stage.stars,g.cx,g.h*.38+28);cx.fillStyle=stage.col;cx.fillText('??START 瑜??Ⅴ硫?3珥?移???????⑸??,g.cx,g.h*.38+64)}
+  else if(state==='countdown'){const rem=goTime-Snd.ctx.currentTime;if(rem>0){const n=Math.ceil(rem);bigText(g,String(n),'READY  ??? D F J K ???щ ???,1-(n-rem))}else if(rem>-.6)bigText(g,'GO!','',1+rem/.6)}
+  else if(state==='resuming'){const rem=(resumeAt-performance.now())/1000;if(rem>0){const n=Math.ceil(rem);bigText(g,String(n),'?ㅼ ??⑸??,1-(n-rem))}}
   cx.restore();
 }
 function frame(now){
@@ -589,18 +588,18 @@ function frame(now){
   draw(dt);requestAnimationFrame(frame);
 }
 
-// ───────── 미리듣기 ─────────
-function stopPreview(){if(!previewing)return;previewing=false;clearTimeout(previewTimer);Snd.stop();$('#previewBtn').textContent='♪ 미리듣기';setStatus('오디오 준비됨')}
+// ????????? 誘━?ｊ ?????????
+function stopPreview(){if(!previewing)return;previewing=false;clearTimeout(previewTimer);Snd.stop();$('#previewBtn').textContent='??誘━?ｊ';setStatus('?ㅻ??以鍮')}
 async function togglePreview(){
   if(previewing){stopPreview();return}
   if(state!=='idle'&&state!=='ended')return;
   try{await Snd.init()}catch(e){showError(e);return}
   const s=getSong(stage);Snd.stop();Snd.load(s,stage,Snd.ctx.currentTime+.08,16/s.spb);
-  previewing=true;$('#previewBtn').textContent='■ 정지';setStatus('♪ 미리듣기 · '+stage.t,false,true);
+  previewing=true;$('#previewBtn').textContent='????';setStatus('??誘━?ｊ  '+stage.t,false,true);
   previewTimer=setTimeout(stopPreview,16000);
 }
 
-// ───────── 입력 ─────────
+// ????????? ? ?????????
 addEventListener('keydown',e=>{
   if(e.target instanceof HTMLElement&&['INPUT','SELECT'].includes(e.target.tagName)&&e.key!==' ')return;
   const lane=KEYS[e.key.toLowerCase()];
@@ -631,3 +630,4 @@ renderStages();selectStage(stage);resize();updateStats();requestAnimationFrame(f
 </script>
 </body>
 </html>
+

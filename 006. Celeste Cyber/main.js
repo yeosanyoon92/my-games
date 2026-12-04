@@ -1,4 +1,4 @@
-import { Player, FIXED_STEP, overlap, triangleOverlapsRect } from "./physics.js";
+﻿import { Player, FIXED_STEP, overlap, triangleOverlapsRect } from "./physics.js";
 import { levels } from "./levels.js";
 import { playSound, setSoundEnabled } from "./audio.js";
 
@@ -26,7 +26,7 @@ function refreshStageSelect() {
     button.className = `stage-card${selectedStage === index ? " selected" : ""}`;
     button.innerHTML = `<b>0${index + 1}</b><span>${level.name}</span><small>${level.difficulty}</small>`;
     button.setAttribute("aria-label", `Stage ${index + 1}: ${level.name}, ${level.difficulty}`);
-    button.title = `${level.name} — ${level.difficulty}`;
+    button.title = `${level.name} ??${level.difficulty}`;
     button.addEventListener("click", () => { selectedStage = index; refreshStageSelect(); });
     stageSelect.append(button);
   });
@@ -51,12 +51,12 @@ function startStage(index, resetTimer = true) {
 function showMenu() {
   state = "menu"; overlay.classList.remove("hidden"); hud.hidden = true;
   startButton.textContent = "INITIALIZE RUN";
-  startButton.innerHTML = 'INITIALIZE RUN <span>↗</span>';
+  startButton.innerHTML = 'INITIALIZE RUN <span>??/span>';
 }
 startButton.addEventListener("click", () => startStage(selectedStage));
 document.querySelector("#sound-toggle").addEventListener("click", event => {
   soundOn = !soundOn; setSoundEnabled(soundOn);
-  event.currentTarget.innerHTML = `${soundOn ? "♫" : "×"} <span>SOUND</span>`;
+  event.currentTarget.innerHTML = `${soundOn ? "?? : ""} <span>SOUND</span>`;
 });
 
 function updateHud() {
@@ -219,7 +219,7 @@ function update(dt) {
     setTimeout(() => {
       if(state!=="clear")return;
       if(stageIndex<levels.length-1){selectedStage=stageIndex+1;refreshStageSelect();startStage(selectedStage,false);}
-      else {showMenu();startButton.innerHTML='TOWER CONQUERED <span>↗</span>';}
+      else {showMenu();startButton.innerHTML='TOWER CONQUERED <span>??/span>';}
     },900);
   }
   history.push(player.snapshot()); if(history.length>121)history.shift();
@@ -327,3 +327,4 @@ document.querySelectorAll("[data-touch]").forEach(button=>{
 });
 
 window.__GLITCH_ASCENT__ = { startStage, getState:()=>({state,stageIndex,player:player?.snapshot(),deaths,hitsTaken,hitsRemaining:MAX_HITS-hitsTaken,cameraY,fruitCount:runFruits.size,elapsed,fps,historyFrames:history.length,rewindGauge}) };
+

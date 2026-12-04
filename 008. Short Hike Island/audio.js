@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
 function createAudio() {
   let context = null;
   let master = null;
@@ -13,7 +13,7 @@ function createAudio() {
   let transpose = 0;
   const BEAT = .52;
   const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
-  // C - Am - F - G 진행 (루트 반음, 구성음)
+  // C - Am - F - G 吏 (猷⑦ 諛, 援ъ??
   const CHORDS = [
     { r: 0, t: [0, 4, 7, 12] },
     { r: -3, t: [0, 3, 7, 12] },
@@ -38,7 +38,7 @@ function createAudio() {
     sfxBus.gain.value = .9;
     musicBus.connect(master);
     sfxBus.connect(master);
-    // 부드러운 울림(딜레이 피드백)
+    // 遺????┝(????諛?
     delay = context.createDelay(1);
     delay.delayTime.value = BEAT * .75;
     const feedback = context.createGain();
@@ -48,7 +48,7 @@ function createAudio() {
     tone.frequency.value = 2200;
     delay.connect(tone).connect(feedback).connect(delay);
     tone.connect(musicBus);
-    // 바람 소리
+    // 諛 ?━
     const noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
     const samples = noise.getChannelData(0);
     for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * .5;
@@ -118,7 +118,7 @@ function createAudio() {
     master.gain.setTargetAtTime(enabled ? .8 : 0, context.currentTime, .12);
   }
 
-  // 반드시 사용자 클릭/키 입력 안에서 호출
+  // 諛???ъ???┃/??? ????
   function start() {
     if (!build()) return false;
     enabled = true;
@@ -170,3 +170,4 @@ function createAudio() {
 
 window.GameAudio = { createAudio };
 })();
+

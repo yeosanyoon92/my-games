@@ -1,6 +1,6 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
-// city.js: 7개 지역 도시 생성
+// city.js: 7媛?吏??? ?
 (function buildCity() {
   const _ready = [];
   const _init = function() {
@@ -10,15 +10,15 @@ window.Game = window.Game || {};
 
   function _buildAllZones() {
     const W = Game.World, P = Game.Pool, S = W.scene;
-    // 7개 지역 등록
+    // 7媛?吏???
     const zones = [
-      { name: '네온 다운타운',    minX: -170, maxX: -40,  minZ: -170, maxZ:  -40 },
-      { name: '해변 산책로',      minX:   80, maxX:  185, minZ: -100, maxZ:   60 },
-      { name: '마리나',           minX:   80, maxX:  185, minZ:   60, maxZ:  200 },
-      { name: '항만/산업지구',    minX:   40, maxX:  160, minZ:  100, maxZ:  200 },
-      { name: '주택가/골프장',    minX: -170, maxX:  -40, minZ:   40, maxZ:  200 },
-      { name: '늪지/습지',        minX: -200, maxX: -100, minZ: -200, maxZ: -100 },
-      { name: '외곽 고속도로',    minX:  -50, maxX:  160, minZ: -200, maxZ: -100 }
+      { name: '?ㅼ ?ㅼ???,    minX: -170, maxX: -40,  minZ: -170, maxZ:  -40 },
+      { name: '?? ?濡?,      minX:   80, maxX:  185, minZ: -100, maxZ:   60 },
+      { name: '留━??,           minX:   80, maxX:  185, minZ:   60, maxZ:  200 },
+      { name: '??/?吏援?,    minX:   40, maxX:  160, minZ:  100, maxZ:  200 },
+      { name: '二媛/怨⑦??,    minX: -170, maxX:  -40, minZ:   40, maxZ:  200 },
+      { name: '?れ?/??',        minX: -200, maxX: -100, minZ: -200, maxZ: -100 },
+      { name: '? 怨?',    minX:  -50, maxX:  160, minZ: -200, maxZ: -100 }
     ];
     for (const z of zones) W.zones.push(z);
 
@@ -61,7 +61,7 @@ window.Game = window.Game || {};
     for(let floor=0;floor<6;floor++)W.colliders.push({minX:-30,maxX:-6,minZ:-45-floor*0.1,maxZ:-15-floor*0.1});
     const elevator=new THREE.Mesh(P.box(3.8,8,3.8),P.lambert(0x99aabd));elevator.position.set(-18,4,-12);S.add(elevator);
     for(let floor=0;floor<6;floor++){
-      W.buildingEntrances.push({name:'주차타워 '+(floor+1)+'층',floorIndex:floor,out:{x:-18,z:-14,y:floor*4},inside:{x:-18,z:-30,y:floor*4}});
+      W.buildingEntrances.push({name:'二???'+(floor+1)+'痢?,floorIndex:floor,out:{x:-18,z:-14,y:floor*4},inside:{x:-18,z:-30,y:floor*4}});
     }
     const lake = new THREE.Mesh(P.box(46,0.05,34),P.lambert(0x087ea4)); lake.position.set(70,0.04,-170); lake.rotation.y=0.1; S.add(lake);
     const island = new THREE.Mesh(P.box(10,0.3,8),P.lambert(0x5f7f43)); island.position.set(78,0.2,-170); S.add(island);
@@ -74,17 +74,17 @@ window.Game = window.Game || {};
     const school = new THREE.Mesh(P.box(32,9,18),P.lambert(0xd5b98c)); school.position.set(-105,4.5,145); S.add(school);
     const schoolRoof = new THREE.Mesh(P.box(34,1,20),P.lambert(0x885544)); schoolRoof.position.set(-105,9.5,145); S.add(schoolRoof);
     W.colliders.push({minX:-121,maxX:-89,minZ:136,maxZ:154});
-    W.buildingEntrances.push({name:'고등학교',out:{x:-105,z:132},inside:{x:-105,z:145}});
+    W.buildingEntrances.push({name:'怨?',out:{x:-105,z:132},inside:{x:-105,z:145}});
 
     const fire = new THREE.Mesh(P.box(24,7,16),P.lambert(0xbb1f1f)); fire.position.set(105,3.5,-75); S.add(fire);
     for(let i=-2;i<=2;i+=2){const door=new THREE.Mesh(P.box(5,5,0.25),P.lambert(0xeeeeee));door.position.set(105+i,2.5,-82.7);S.add(door);}
     W.colliders.push({minX:93,maxX:117,minZ:-83,maxZ:-67});
-    W.buildingEntrances.push({name:'소방서',out:{x:105,z:-64},inside:{x:105,z:-75}});
+    W.buildingEntrances.push({name:'???,out:{x:105,z:-64},inside:{x:105,z:-75}});
 
     const police = new THREE.Mesh(P.box(26,10,18),P.lambert(0x1a315b)); police.position.set(-55,5,-160); S.add(police);
     const sign = new THREE.Mesh(P.box(12,1.2,0.25),P.basic(0x00aaff)); sign.position.set(-55,8,-169.1); S.add(sign);
     W.colliders.push({minX:-68,maxX:-42,minZ:-169,maxZ:-151});
-    W.buildingEntrances.push({name:'경찰서',out:{x:-55,z:-148},inside:{x:-55,z:-160}});
+    W.buildingEntrances.push({name:'寃??,out:{x:-55,z:-148},inside:{x:-55,z:-160}});
 
     for(let z=-200;z<210;z+=14){
       const rail1=new THREE.Mesh(P.box(0.18,0.12,10),P.lambert(0x777777));rail1.position.set(20,0.14,z);S.add(rail1);
@@ -146,7 +146,7 @@ window.Game = window.Game || {};
     const door = new THREE.Mesh(P.box(4.2, 5.5, 0.35), P.lambert(0x6d284d));
     door.position.set(-102, 2.75, -88.1); S.add(door);
     W.buildingEntrances.push({
-      name: '네온 클럽',
+      name: '?ㅼ ?',
       out: { x: -102, z: -84 },
       inside: { x: -102, z: -102 }
     });
@@ -243,7 +243,7 @@ window.Game = window.Game || {};
           const roof=new THREE.Mesh(P.box(15,1.5,11),roofMat);roof.position.set(hx,4.8,hz);S.add(roof);
           const yard=new THREE.Mesh(P.box(12,0.06,10),P.lambert(0x3e9b46));yard.position.set(hx+9,0.04,hz+3);S.add(yard);
           const pool=new THREE.Mesh(P.cyl(2.6,2.6,0.18,20),P.lambert(0x0088ff));pool.position.set(hx+11,0.12,hz+3);S.add(pool);
-          W.buildingEntrances.push({name:'수영장이 있는 집',out:{x:hx+7,z:hz+1},inside:{x:hx+10,y:0.1,z:hz+5}});
+          W.buildingEntrances.push({name:'??μ ? 吏?,out:{x:hx+7,z:hz+1},inside:{x:hx+10,y:0.1,z:hz+5}});
         }
         W.colliders.push({ minX:hx-w/2, maxX:hx+w/2, minZ:hz-d/2, maxZ:hz+d/2 });
         if(style!==4){
@@ -328,3 +328,4 @@ window.Game = window.Game || {};
 })();
 
 // END OF FILE
+

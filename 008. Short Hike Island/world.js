@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const THREE = window.THREE;
   const { regions } = window.GameRegions;
   const MAX_FEATHERS = 12;
@@ -57,7 +57,7 @@
     colliders.push(c);
     return c;
   }
-  // 위치(pos)가 장애물 안으로 들어가면 바깥으로 밀어내고, 닿았는지 반환
+  // ?(pos)媛 ?μ臾??濡??ㅼ媛硫?諛? 諛?怨? ??? 諛
   function collide(pos, y, radius = .45) {
     let hit = false;
     for (const c of colliders) {
@@ -269,7 +269,7 @@
     group.traverse(object => { if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; } });
     group.userData = {
       kind: crowd ? 'crowd' : 'npc', regionId: region.id, name: crowd ? '' : region.npc,
-      animal: crowd ? '🐾' : region.animal, region, wanderSeed: rng() * 10
+      animal: crowd ? '?' : region.animal, region, wanderSeed: rng() * 10
     };
     scene.add(group);
     addCircle(group.position.x, group.position.z, .55, group.position.y + 1.9);
@@ -835,3 +835,4 @@
 
   window.GameWorld = { createWorld, heightAt, MAX_FEATHERS, regions, spacing: SPACING, waterLevel: WATER_LEVEL };
 })();
+

@@ -1,4 +1,4 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.Audio = {
   ctx: null, master: null,
@@ -77,11 +77,11 @@ Game.Audio = {
     this._radioGain.gain.value = 0;
     this._radioGain.connect(this.master);
     const patterns = [
-      { label:'네온 신스', shortLabel:'네온', bpm:104, root:55, wave:'sawtooth', bassWave:'triangle', scale:[0,3,5,7,10], bass:[0,0,-5,0,-2,-2,-7,-5], lead:[0,null,7,null,10,null,7,null,3,null,5,null,7,null,10,null], drums:'electro' },
-      { label:'코스탈 펑크', shortLabel:'펑크', bpm:112, root:49, wave:'triangle', bassWave:'sawtooth', scale:[0,2,5,7,9], bass:[0,null,0,-5,0,null,3,-2], lead:[null,7,null,9,12,null,9,null,5,null,7,null,9,7,null,5], drums:'funk' },
-      { label:'로파이 비트', shortLabel:'로파이', bpm:78, root:65, wave:'sine', bassWave:'triangle', scale:[0,3,5,7,10], bass:[0,null,-5,null,0,null,-2,null], lead:[7,null,10,null,12,null,10,null,5,null,7,null,3,null,5,null], drums:'lofi' },
-      { label:'시티 라틴', shortLabel:'라틴', bpm:98, root:58, wave:'square', bassWave:'triangle', scale:[0,2,4,7,9], bass:[0,0,-3,null,0,-5,-3,null], lead:[0,null,4,7,null,9,7,null,4,null,2,4,null,7,9,null], drums:'latin' },
-      { label:'미드나잇 재즈', shortLabel:'재즈', bpm:90, root:62, wave:'sine', bassWave:'triangle', scale:[0,3,5,6,7,10], bass:[0,null,-5,null,3,null,-2,null], lead:[10,null,7,null,6,7,null,3,null,5,null,7,10,null,12,null], drums:'jazz' }
+      { label:'?ㅼ ?', shortLabel:'?ㅼ', bpm:104, root:55, wave:'sawtooth', bassWave:'triangle', scale:[0,3,5,7,10], bass:[0,0,-5,0,-2,-2,-7,-5], lead:[0,null,7,null,10,null,7,null,3,null,5,null,7,null,10,null], drums:'electro' },
+      { label:'肄???', shortLabel:'?', bpm:112, root:49, wave:'triangle', bassWave:'sawtooth', scale:[0,2,5,7,9], bass:[0,null,0,-5,0,null,3,-2], lead:[null,7,null,9,12,null,9,null,5,null,7,null,9,7,null,5], drums:'funk' },
+      { label:'濡??鍮', shortLabel:'濡??, bpm:78, root:65, wave:'sine', bassWave:'triangle', scale:[0,3,5,7,10], bass:[0,null,-5,null,0,null,-2,null], lead:[7,null,10,null,12,null,10,null,5,null,7,null,3,null,5,null], drums:'lofi' },
+      { label:'? ?', shortLabel:'?', bpm:98, root:58, wave:'square', bassWave:'triangle', scale:[0,2,4,7,9], bass:[0,0,-3,null,0,-5,-3,null], lead:[0,null,4,7,null,9,7,null,4,null,2,4,null,7,9,null], drums:'latin' },
+      { label:'誘? ?ъ', shortLabel:'?ъ', bpm:90, root:62, wave:'sine', bassWave:'triangle', scale:[0,3,5,6,7,10], bass:[0,null,-5,null,3,null,-2,null], lead:[10,null,7,null,6,7,null,3,null,5,null,7,10,null,12,null], drums:'jazz' }
     ];
     this._radioTracks = patterns.map((pattern, index) => {
       const gain = this.ctx.createGain();
@@ -111,7 +111,7 @@ Game.Audio = {
     if (display) {
       const track = this._radioTracks[this._radioChannel];
       const compact = window.matchMedia && window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
-      display.textContent = '📻 ' + (compact ? track.shortLabel : track.label) + ' · 다음';
+      display.textContent = '? ' + (compact ? track.shortLabel : track.label) + '  ?ㅼ';
     }
   },
 
@@ -339,3 +339,4 @@ Game.Audio = {
 };
 
 // END OF FILE
+

@@ -1,4 +1,4 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.UI = {
   _lastStars: -1, _minimapCtx: null, _mapOpen: false, _pauseOpen: false,
@@ -43,13 +43,13 @@ Game.UI = {
     if (starsEl && this._lastStars !== w) {
       this._lastStars = w;
       let html = '';
-      for (let i = 1; i <= 7; i++) html += '<span class="' + (i <= w ? 'star-on' : 'star-off') + '">★</span>';
+      for (let i = 1; i <= 7; i++) html += '<span class="' + (i <= w ? 'star-on' : 'star-off') + '">??/span>';
       starsEl.innerHTML = html;
     }
 
     if (st.inVehicle && weaponEl) {
-      weaponEl.textContent = st.inVehicle.type === 'tank' ? '전차 포격'
-        : st.inVehicle.type === 'firetruck' ? '물대포' : '차량 공격 없음';
+      weaponEl.textContent = st.inVehicle.type === 'tank' ? '? ?ш'
+        : st.inVehicle.type === 'firetruck' ? '臾??? : '李⑤ 怨 ?';
     } else if (weaponEl && Game.Weapons) {
       weaponEl.textContent = Game.Weapons.defs[Game.Weapons.current] ? Game.Weapons.defs[Game.Weapons.current].name : '';
     }
@@ -58,7 +58,7 @@ Game.UI = {
     } else if (ammoEl && Game.Weapons && st.ammo) {
       const clipKey = Game.Weapons.current + '_clip';
       const def = Game.Weapons.defs[Game.Weapons.current];
-      if (def && def.ammo === -1) ammoEl.textContent = '∞';
+      if (def && def.ammo === -1) ammoEl.textContent = '??;
       else ammoEl.textContent = (st.ammo[clipKey] || 0) + '/' + (st.ammo[Game.Weapons.current] || 0);
     }
 
@@ -76,7 +76,7 @@ Game.UI = {
         }
         else if (Game.Vehicle && Game.Player && Game.Player.pos && Game.Vehicle.getNearest(Game.Player.pos, 4.5)) mode = 1;
       }
-      const texts = { 1: 'G : 차량 탑승', 2: 'G : 하차', 4: 'G : 건물 입·출입' };
+      const texts = { 1: 'G : 李⑤ ?', 2: 'G : ?', 4: 'G : 嫄Ъ ??? };
       prompt.classList.toggle('hidden', mode === 0);
       if (mode > 0) prompt.textContent = texts[mode] || '';
     }
@@ -228,3 +228,4 @@ Game.UI = {
 };
 
 // END OF FILE
+

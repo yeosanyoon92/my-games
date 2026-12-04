@@ -1,4 +1,4 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.Player = {
   mesh: null, pos: null, rotY: 0, velY: 0, onGround: true,
@@ -227,7 +227,7 @@ Game.Player = {
     Game.State.insideBuilding = true;
     this.pos.set(entry.inside.x, entry.inside.y || 0, entry.inside.z);
     this.mesh.position.copy(this.pos);
-    if (Game.UI) Game.UI.zoneTitle(entry.name || '건물 내부');
+    if (Game.UI) Game.UI.zoneTitle(entry.name || '嫄Ъ ??');
     this.floorIndex = entry.floorIndex || 0;
   },
 
@@ -245,7 +245,7 @@ Game.Player = {
     this.floorIndex = Game.Util.clamp((this.floorIndex || 0) + direction, 0, 5);
     this.pos.y = this.floorIndex * 4;
     this.mesh.position.copy(this.pos);
-    if (Game.UI) Game.UI.zoneTitle((this.floorIndex + 1) + '층');
+    if (Game.UI) Game.UI.zoneTitle((this.floorIndex + 1) + '痢?);
   },
 
   _legacyFire(dir) {
@@ -289,10 +289,10 @@ Game.Player = {
           if (Game.Weapons) for (const id of ['pistol', 'smg']) Game.Weapons.addAmmo(id, 15);
         } else if (item.type === 'ammoFull') {
           if (Game.Weapons) Game.Weapons.fillAmmo();
-          if (Game.UI) Game.UI.toast('탄약 전체 충전!', 'info');
+          if (Game.UI) Game.UI.toast('? ? 異⑹!', 'info');
         } else if (item.type === 'medkit') {
           Game.State.hp = Game.State.maxHp;
-          if (Game.UI) Game.UI.toast('구급상자: 체력 완전 회복', 'info');
+          if (Game.UI) Game.UI.toast('援ш?: 泥 ? ?', 'info');
         }
         if (Game.Audio) Game.Audio.playPickup();
         if (Game.FX) Game.FX.muzzle(item.pos, { x: 0, z: 0 });
@@ -362,3 +362,4 @@ Game.Player = {
 };
 
 // END OF FILE
+

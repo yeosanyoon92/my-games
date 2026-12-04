@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Drift Racer</title>
@@ -41,9 +41,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <canvas id="c"></canvas>
 <div id="hud"><div id="cn"></div><div id="sc"></div></div>
 <div id="tut"><div id="tm"></div><div id="tw"><div class="sg"><i><b></b></i>1 Hold</div><div class="sg"><i><b></b></i>2 Release</div><div class="sg"><i><b></b></i>3 Hold</div></div><button class="bt" id="skip">Skip</button></div>
-<button class="ib" id="mute">🔊</button><button class="ib" id="fs" title="Fullscreen">⛶</button>
+<button class="ib" id="mute">?</button><button class="ib" id="fs" title="Fullscreen">??/button>
 <div id="ov"><div><div id="ti">DRIFT RACER</div><div id="info"></div></div>
-<div><div class="row"><button class="bt" id="b0"></button><button class="bt" id="b1"></button><button class="bt" id="shopb">🛒 Shop</button></div><div id="go">Tap / Click to Start</div></div></div>
+<div><div class="row"><button class="bt" id="b0"></button><button class="bt" id="b1"></button><button class="bt" id="shopb">? Shop</button></div><div id="go">Tap / Click to Start</div></div></div>
 <div id="shop"><h2>Shop</h2><div id="sh2" style="font-weight:800;font-size:20px"></div><div id="grid"></div><button class="bt" id="sx">Close</button></div>
 </div>
 <script>
@@ -64,7 +64,7 @@ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 $('fs').onclick=async e=>{e.stopPropagation();const d=document.documentElement;
  try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);try{screen.orientation.unlock()}catch(x){}}
  else{await (d.requestFullscreen||d.webkitRequestFullscreen).call(d);try{await screen.orientation.lock('landscape')}catch(x){}}}catch(x){}};
-['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{$('fs').textContent=fsEl()?'✕':'⛶';setTimeout(rs,150)}));
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{$('fs').textContent=fsEl()?'??:'??;setTimeout(rs,150)}));
 /* ---------- projection / drawing helpers ---------- */
 let S=30,OX=0,OY=0;
 const pr=(X,Y,Z)=>[OX+(X-Z)*.866*S,OY-(X+Z)*.5*S-Y*S];
@@ -117,7 +117,7 @@ function tone(f1,f2,dur,type,vol,dl=0){
 const sCoin=()=>{tone(988,988,.08,'square',.13);tone(1319,1319,.22,'square',.13,.07)};
 const sFall=()=>{tone(520,50,1,'sine',.35);tone(200,40,.8,'sawtooth',.12)};
 const sLand=()=>tone(120,50,.12,'triangle',.3);
-function setMute(m){SV.mute=m;if(MS)MS.gain.value=m?0:.5;$('mute').textContent=m?'🔇':'🔊';save()}
+function setMute(m){SV.mute=m;if(MS)MS.gain.value=m?0:.5;$('mute').textContent=m?'?':'?';save()}
 $('mute').onclick=e=>{e.stopPropagation();initAudio();setMute(SV.mute?0:1)};setMute(SV.mute);
 /* ---------- world ---------- */
 let segs,coins,skids,parts,cx,cz,cd,cw,hue,state='menu',held=0,t=0,tDead=0,shopOpen=0;
@@ -153,8 +153,8 @@ const gh=(s,X,Z)=>s.ramp?s.h1*Math.min(1,Math.max(0,(s.d?Z-s.z0:X-s.x0)/s.len)):
 function puff(x,z,yy,n,col,sp,life){for(let i=0;i<n&&parts.length<260;i++)parts.push({x,z,y:yy,vx:(Math.random()-.5)*sp,vz:(Math.random()-.5)*sp,vy:Math.random()*sp*.8+.4,l:life,L:life,c:col,s:.25+Math.random()*.25})}
 /* ---------- game flow ---------- */
 function ui(){
- $('cn').textContent='🪙 '+SV.coin+(state=='play'?(shield?'  🛡️':'')+(mult>1?'  ×2':''):'');
- $('b0').textContent='🛡️ Shield 🪙'+BC[0];$('b1').textContent='✖2 Score 🪙'+BC[1];
+ $('cn').textContent='? '+SV.coin+(state=='play'?(shield?'  ?截?:'')+(mult>1?'  2':''):'');
+ $('b0').textContent='?截?Shield ?'+BC[0];$('b1').textContent='?? Score ?'+BC[1];
  $('b0').className='bt'+(bo[0]?' on':SV.coin<BC[0]?' off':'');$('b1').className='bt'+(bo[1]?' on':SV.coin<BC[1]?' off':'');
 }
 function tog(i){const o=bo[1-i]?BC[1-i]:0;if(bo[i])bo[i]=0;else if(SV.coin>=BC[i]+o)bo[i]=1;ui()}
@@ -167,7 +167,7 @@ function start(){
 }
 function die(){
  state='dead';tDead=t;SV.coin+=0;const sc=Math.floor(dist/3)*mult;if(sc>SV.best)SV.best=sc;save();
- $('info').innerHTML=`<b>${sc}</b>Best ${SV.best} · +${earned}🪙`;$('ti').textContent='GAME OVER';$('go').textContent='Tap or press Space to retry';
+ $('info').innerHTML=`<b>${sc}</b>Best ${SV.best}  +${earned}?`;$('ti').textContent='GAME OVER';$('go').textContent='Tap or press Space to retry';
  $('ov').style.display='flex';ui();
 }
 function toMenu(){state='menu';reset();$('ti').textContent='DRIFT RACER';$('info').innerHTML=SV.best?`Best ${SV.best}`:'';$('go').textContent='Tap / Click to Start';$('sc').textContent='';$('ov').style.display='flex';ui()}
@@ -190,12 +190,12 @@ addEventListener('keyup',e=>{if(e.code=='Space')held=0});
 addEventListener('contextmenu',e=>e.preventDefault());
 /* ---------- shop ---------- */
 function shop(){
- $('sh2').textContent='🪙 '+SV.coin;const gd=$('grid');gd.innerHTML='';
+ $('sh2').textContent='? '+SV.coin;const gd=$('grid');gd.innerHTML='';
  SK.forEach((k,i)=>{
   const d=document.createElement('div'),own=SV.own.includes(i);d.className='cd'+(SV.sel==i?' sel':'');
   const c=document.createElement('canvas');c.width=240;c.height=160;d.appendChild(c);
   const b=document.createElement('button');b.className='bt'+(!own&&SV.coin<k.p?' off':'');
-  b.textContent=SV.sel==i?'Equipped':own?'Select':'🪙 '+k.p+' Buy';
+  b.textContent=SV.sel==i?'Equipped':own?'Select':'? '+k.p+' Buy';
   b.onclick=()=>{if(own)SV.sel=i;else if(SV.coin>=k.p){SV.coin-=k.p;SV.own.push(i);SV.sel=i}else return;save();shop();ui()};
   d.innerHTML+='';const n=document.createElement('div');n.textContent=k.n;n.style.cssText='font-weight:800;margin:4px 0';d.appendChild(n);d.appendChild(b);gd.appendChild(d);
   const q=c.getContext('2d');q.scale(2,2);g=q;S=34;OX=60;OY=52;car(i,0,0,0,0,0);g=G;
@@ -314,3 +314,4 @@ function loop(n){const dt=Math.min(.033,Math.max(.001,(n-last)/1000));last=n;ste
 const ALWAYS_TUTORIAL=true; // test mode: set to false to show the tutorial only on first launch
 if(SV.tut&&!ALWAYS_TUTORIAL)toMenu();else startTut();requestAnimationFrame(loop);
 </script></div></body></html>
+

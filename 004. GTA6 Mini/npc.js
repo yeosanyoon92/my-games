@@ -1,4 +1,4 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.NPC = {
   list: [],
@@ -11,23 +11,23 @@ Game.NPC = {
   _maxPeds: 24,
   _spawnTimer: 0,
   _pedTypes: [
-    { name:'출근자',   shirt: 0x334455, pants: 0x222233, speed: 3.5, behavior: 'commute' },
-    { name:'조거',     shirt: 0xff6633, pants: 0x222222, speed: 6.0, behavior: 'jog' },
-    { name:'관광객',   shirt: 0xffee00, pants: 0x334499, speed: 2.5, behavior: 'tourist' },
-    { name:'서퍼',     shirt: 0x00ccff, pants: 0xff8800, speed: 4.0, behavior: 'surfer' },
-    { name:'벤치휴식', shirt: 0x888888, pants: 0x444444, speed: 0.5, behavior: 'bench' },
-    { name:'갱단순찰', shirt: 0xff0000, pants: 0x111111, speed: 3.0, behavior: 'gang' },
-    { name:'노점상',   shirt: 0xddbb00, pants: 0x665522, speed: 1.0, behavior: 'vendor' },
-    { name:'응급구조원',shirt: 0xffffff, pants: 0x2255ff, speed: 5.0, behavior: 'ems' },
-    { name:'불량배', shirt: 0x111111, pants: 0x550000, speed: 5.2, behavior: 'gang' },
-    { name:'할머니', shirt: 0xddddcc, pants: 0x7777aa, speed: 2.0, behavior: 'elder' },
-    { name:'학생', shirt: 0x88ccff, pants: 0x222288, speed: 4.8, behavior: 'student' },
-    { name:'양아치', shirt: 0x222222, pants: 0x992233, speed: 5.6, behavior: 'bully' },
-    { name:'술취한 시민', shirt: 0x6655aa, pants: 0x333333, speed: 1.8, behavior: 'drunk' },
-    { name:'야구방망이 무장', shirt: 0xffaa22, pants: 0x333333, speed: 4.2, behavior: 'bat' },
-    { name:'권총 보유 시민', shirt: 0x3344aa, pants: 0x111111, speed: 4.0, behavior: 'gun' },
-    { name:'경찰관', shirt: 0x1d4ed8, pants: 0x0f172a, speed: 5.0, behavior: 'cop' },
-    { name:'소방관', shirt: 0xff2200, pants: 0x332211, speed: 4.8, behavior: 'fire' }
+    { name:'異??,   shirt: 0x334455, pants: 0x222233, speed: 3.5, behavior: 'commute' },
+    { name:'議',     shirt: 0xff6633, pants: 0x222222, speed: 6.0, behavior: 'jog' },
+    { name:'愿愿',   shirt: 0xffee00, pants: 0x334499, speed: 2.5, behavior: 'tourist' },
+    { name:'?',     shirt: 0x00ccff, pants: 0xff8800, speed: 4.0, behavior: 'surfer' },
+    { name:'踰ㅼ?', shirt: 0x888888, pants: 0x444444, speed: 0.5, behavior: 'bench' },
+    { name:'媛?', shirt: 0xff0000, pants: 0x111111, speed: 3.0, behavior: 'gang' },
+    { name:'???,   shirt: 0xddbb00, pants: 0x665522, speed: 1.0, behavior: 'vendor' },
+    { name:'?援ъ“??,shirt: 0xffffff, pants: 0x2255ff, speed: 5.0, behavior: 'ems' },
+    { name:'遺諛?, shirt: 0x111111, pants: 0x550000, speed: 5.2, behavior: 'gang' },
+    { name:'?㉧??, shirt: 0xddddcc, pants: 0x7777aa, speed: 2.0, behavior: 'elder' },
+    { name:'?', shirt: 0x88ccff, pants: 0x222288, speed: 4.8, behavior: 'student' },
+    { name:'?移?, shirt: 0x222222, pants: 0x992233, speed: 5.6, behavior: 'bully' },
+    { name:'?????', shirt: 0x6655aa, pants: 0x333333, speed: 1.8, behavior: 'drunk' },
+    { name:'?諛⑸??臾', shirt: 0xffaa22, pants: 0x333333, speed: 4.2, behavior: 'bat' },
+    { name:'沅 蹂 ??', shirt: 0x3344aa, pants: 0x111111, speed: 4.0, behavior: 'gun' },
+    { name:'寃愿', shirt: 0x1d4ed8, pants: 0x0f172a, speed: 5.0, behavior: 'cop' },
+    { name:'?愿', shirt: 0xff2200, pants: 0x332211, speed: 4.8, behavior: 'fire' }
   ],
 
   init() {
@@ -220,3 +220,4 @@ Game.NPC = {
 };
 
 // END OF FILE
+

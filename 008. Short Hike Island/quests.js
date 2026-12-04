@@ -1,7 +1,7 @@
-(() => {
+﻿(() => {
 const ACTIVITY_GOAL = 3;
 
-const summitQuest = { title: '매의 봉우리', detail: '배를 타고 빙하봉우리 섬으로 가 정상의 금빛 고리에 오르기', reward: '섬의 기억' };
+const summitQuest = { title: '留ㅼ 遊由?, detail: '諛? ?怨?鍮遊由??ъ濡?媛 ???湲 怨━???ㅻⅤ湲?, reward: '?ъ 湲' };
 
 function createQuestState(regions) {
   const state = { summit: 'available', regions: {}, flags: {} };
@@ -14,34 +14,34 @@ function createQuestState(regions) {
   return state;
 }
 
-// 지역 NPC의 대사와 선택지를 현재 부탁 진행 상황에 맞춰 만든다.
+// 吏??NPC????ъ? ?吏瑜?? 遺??吏 ???留 留??
 function buildDialogue(region, q) {
-  const intro = `난 ${region.npc}야. ${region.character}`;
-  const hint = `${region.event}은(는) 섬 서쪽의 빛나는 제단에서 해볼 수 있어.`;
+  const intro = `??${region.npc}?? ${region.character}`;
+  const hint = `${region.event}?(?? ???そ??鍮???? ? ???.`;
   const ready = q.collected >= q.required;
   if (q.status === 'complete') {
     return {
-      greeting: `${region.collect}를 전부 모아줘서 고마워! 덕분에 ${region.name}이(가) 한결 반짝여. 또 놀러 와.`,
-      choices: [{ label: '또 올게요', action: 'close' }]
+      greeting: `${region.collect}瑜??? 紐⑥以 怨?? ???${region.name}??媛) ? 諛?? ??????.`,
+      choices: [{ label: '???ш??, action: 'close' }]
     };
   }
   if (ready) {
     return {
-      greeting: `어머, 그 손에 든 건 ${region.collect}잖아! ${q.required}개를 다 모았구나?`,
-      choices: [{ label: '여기 있어요!', action: 'complete', reply: `정말 고마워! 약속대로 황금 깃털과 동전을 줄게. ${region.name}에서의 하루가 오래 기억에 남길 바라.` }, { label: '조금 더 둘러볼게', action: 'close' }]
+      greeting: `?㉧, 洹?? ??嫄?${region.collect}?! ${q.required}媛? ??紐⑥援щ?`,
+      choices: [{ label: '?ш ???', action: 'complete', reply: `? 怨?? ??濡??⑷ 源怨????以. ${region.name}????（媛 ?ㅻ 湲???④ 諛.` }, { label: '議 ???蹂', action: 'close' }]
     };
   }
   if (q.status === 'in_progress') {
     return {
-      greeting: `${region.collect}는 지금 ${q.collected}/${q.required}개야. 반짝이는 건 섬 가장자리 쪽에 흩어져 있어. ${hint}`,
-      choices: [{ label: '계속 찾아볼게요', action: 'close' }]
+      greeting: `${region.collect}??吏湲?${q.collected}/${q.required}媛. 諛? 嫄???媛?μ由?履 ?⑹???. ${hint}`,
+      choices: [{ label: '怨 李蹂??, action: 'close' }]
     };
   }
   return {
     greeting: `${intro} ${region.activity}`,
     choices: [
-      { label: '부탁을 들어줄게요', action: 'start', reply: `고마워! ${region.collect}를 ${q.required}개 모아 와 줘. 모으는 동안 ${hint}` },
-      { label: '안녕하세요!', action: 'close' }
+      { label: '遺? ?ㅼ以??, action: 'start', reply: `怨?? ${region.collect}瑜?${q.required}媛?紐⑥ ? 以? 紐⑥??? ${hint}` },
+      { label: '????', action: 'close' }
     ]
   };
 }
@@ -49,7 +49,7 @@ function buildDialogue(region, q) {
 function journalEntries(regions, state) {
   const entries = [{
     title: summitQuest.title, detail: summitQuest.detail,
-    status: state.summit, label: state.summit === 'complete' ? '완료' : '메인', icon: state.summit === 'complete' ? '✓' : '★'
+    status: state.summit, label: state.summit === 'complete' ? '?' : '硫', icon: state.summit === 'complete' ? '?? : '??
   }];
   for (const region of regions) {
     const q = state.regions[region.id];
@@ -58,8 +58,8 @@ function journalEntries(regions, state) {
       title: `${region.icon} ${region.name}`,
       detail: `${region.activity}`,
       status: q.status,
-      label: done ? '완료' : q.status === 'in_progress' ? `${Math.min(q.collected, q.required)}/${q.required}` : `${Math.min(q.collected, q.required)}/${q.required}`,
-      icon: done ? '✓' : q.status === 'in_progress' ? '…' : '○'
+      label: done ? '?' : q.status === 'in_progress' ? `${Math.min(q.collected, q.required)}/${q.required}` : `${Math.min(q.collected, q.required)}/${q.required}`,
+      icon: done ? '?? : q.status === 'in_progress' ? '?? : '??
     });
   }
   return entries;
@@ -67,3 +67,4 @@ function journalEntries(regions, state) {
 
 window.GameQuests = { ACTIVITY_GOAL, summitQuest, createQuestState, buildDialogue, journalEntries };
 })();
+

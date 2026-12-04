@@ -1,42 +1,42 @@
-window.Game = window.Game || {};
+﻿window.Game = window.Game || {};
 
 Game.Missions = {
   defs: {
     tutorial: {
-      name: '튜토리얼: 첫 임무', steps: [
-        { type: 'move',    pos: { x: 20, z: 20 },   radius: 5, text: '마커로 이동하세요' },
-        { type: 'vehicle', pos: { x: 15, z: 15 },   text: '차량에 탑승하세요 (G)' },
-        { type: 'move',    pos: { x: -60, z: -20 }, radius: 8, text: '목적지로 운전하세요' }
+      name: '?由ъ: 泥??Т', steps: [
+        { type: 'move',    pos: { x: 20, z: 20 },   radius: 5, text: '留濡????? },
+        { type: 'vehicle', pos: { x: 15, z: 15 },   text: '李⑤??????(G)' },
+        { type: 'move',    pos: { x: -60, z: -20 }, radius: 8, text: '紐⑹吏濡????? }
       ],
       reward: { ammo: { pistol: 20 } }
     },
     carjack: {
-      name: '카체이스', steps: [
-        { type: 'kill',   count: 3, text: '경찰 차량 3대를 처치하세요' },
-        { type: 'escape', wanted: 0, text: '수배를 해제하세요' }
+      name: '移?', steps: [
+        { type: 'kill',   count: 3, text: '寃 李⑤ 3?瑜?泥??? },
+        { type: 'escape', wanted: 0, text: '?瑜????? }
       ],
     },
     heist: {
-      name: '은행 강도', steps: [
-        { type: 'move',    pos: { x: -30, z: 50 }, radius: 6, text: '은행으로 이동' },
-        { type: 'kill',    count: 5, text: '경비원 처치 (5명)' },
-        { type: 'move',    pos: { x: 60, z: -40 }, radius: 8, text: '도주하세요' },
-        { type: 'escape',  wanted: 0, text: '수배 해제' }
+      name: '???媛', steps: [
+        { type: 'move',    pos: { x: -30, z: 50 }, radius: 6, text: '??濡??' },
+        { type: 'kill',    count: 5, text: '寃??泥 (5紐?' },
+        { type: 'move',    pos: { x: 60, z: -40 }, radius: 8, text: '?＜??? },
+        { type: 'escape',  wanted: 0, text: '? ?' }
       ],
     },
     port_battle: {
-      name: '항만 총격전', steps: [
-        { type: 'move',  pos: { x: 110, z: 100 }, radius: 10, text: '항만으로 이동' },
-        { type: 'kill',  count: 8, text: '적 처치 (8명)' },
-        { type: 'move',  pos: { x: 50,  z: 50  }, radius: 8,  text: '탈출 지점으로 이동' }
+      name: '?? 珥??, steps: [
+        { type: 'move',  pos: { x: 110, z: 100 }, radius: 10, text: '??? ?' },
+        { type: 'kill',  count: 8, text: '??泥 (8紐?' },
+        { type: 'move',  pos: { x: 50,  z: 50  }, radius: 8,  text: '? 吏?濡??' }
       ],
       reward: { ammo: { smg: 60 } }
     },
     final: {
-      name: '최종 대결', steps: [
-        { type: 'move',  pos: { x: 0, z: -150 }, radius: 12, text: '결전 장소로 이동' },
-        { type: 'kill',  count: 15, text: '모든 적을 처치 (15명)' },
-        { type: 'survive', duration: 60, text: '60초 버텨라' }
+      name: '理 ?寃?, steps: [
+        { type: 'move',  pos: { x: 0, z: -150 }, radius: 12, text: '寃 ?μ濡??' },
+        { type: 'kill',  count: 15, text: '紐⑤ ? 泥 (15紐?' },
+        { type: 'survive', duration: 60, text: '60珥?踰?? }
       ],
       reward: { unlock: 'ending' }
     }
@@ -44,14 +44,14 @@ Game.Missions = {
 
   // Sub-activities
   subDefs: {
-    taxi: { name: '택시 운행', text: '승객을 목적지까지 태우세요' },
-    delivery: { name: '배달',    text: '소포를 배달하세요' },
-    race: { name: '스트리트 레이스', text: '체크포인트를 통과하여 1등으로 완주' },
-    vigilante: { name: '자경단', text: '범죄 신고를 처리하세요' },
-    stunt: { name: '스턴트 점프', text: '점프대에서 도약!' },
-    boat_race: { name: '보트 레이스', text: '수상 레이스 완주' },
-    collectibles: { name: '수집품', text: '숨겨진 아이템 수집' },
-    hunt: { name: '사냥',  text: '늪지의 악어를 처치하세요' }
+    taxi: { name: '? ?', text: '???紐⑹吏源? ??' },
+    delivery: { name: '諛',    text: '?瑜?諛??? },
+    race: { name: '?ㅽ由ы ???, text: '泥?ъ?? ?? 1?濡??＜' },
+    vigilante: { name: '???, text: '踰 ?瑜?泥━??? },
+    stunt: { name: '?ㅽ???', text: '??? ?!' },
+    boat_race: { name: '蹂 ???, text: '? ????＜' },
+    collectibles: { name: '???, text: '?④吏?????' },
+    hunt: { name: '?щ',  text: '?れ????瑜?泥??? }
   },
 
   active: null,
@@ -101,7 +101,7 @@ Game.Missions = {
   fail(reason) {
     if (!this.active) return;
     this._failReason = reason || 'MISSION FAILED';
-    if (Game.UI) Game.UI.toast('임무 실패: ' + this._failReason, 'warn');
+    if (Game.UI) Game.UI.toast('?Т ?ㅽ: ' + this._failReason, 'warn');
     this._clearMarkers(); this.active = null;
     Game.Events.emit('missionFail', { reason: this._failReason });
   },
@@ -114,7 +114,7 @@ Game.Missions = {
       if (def.reward.ammo && Game.Weapons) for (const [id, n] of Object.entries(def.reward.ammo)) Game.Weapons.addAmmo(id, n);
       if (def.reward.unlock && Game.Save) { Game.Save.data.unlocks = Game.Save.data.unlocks || {}; Game.Save.data.unlocks[def.reward.unlock] = true; }
     }
-    if (Game.UI) { Game.UI.toast('임무 완료!', 'info'); Game.UI.subtitle(def.name + ' - 완료!', 4); }
+    if (Game.UI) { Game.UI.toast('?Т ?!', 'info'); Game.UI.subtitle(def.name + ' - ?!', 4); }
     this._clearMarkers(); this.active = null;
     if (Game.Save) Game.Save.save();
     Game.Events.emit('missionDone', { id });
@@ -123,7 +123,7 @@ Game.Missions = {
     if (idx >= 0 && idx + 1 < sequence.length) {
       this._nextMissionId = sequence[idx + 1];
       this._nextMissionTimer = 6;
-      if (Game.UI) Game.UI.phone('LEONIDA 선교장', '잠시 쉬어도 좋아. 다음 임무를 준비해 둘게.');
+      if (Game.UI) Game.UI.phone('LEONIDA ???, '? ?ъ??醫. ?ㅼ ?Т瑜?以鍮 ?.');
     }
   },
 
@@ -141,7 +141,7 @@ Game.Missions = {
   _onKill(data) {
     if (!this.active) return;
     const step = this.active.def.steps[this._stepIdx];
-    if (step && step.type === 'kill') { this._killCount++; if (Game.UI) Game.UI.toast(this._killCount + '/' + step.count + ' 처치', 'info'); }
+    if (step && step.type === 'kill') { this._killCount++; if (Game.UI) Game.UI.toast(this._killCount + '/' + step.count + ' 泥', 'info'); }
   },
 
   _advanceStep() {
@@ -194,7 +194,7 @@ Game.Missions = {
       if (Game.State.wanted <= (step.wanted || 0)) this._advanceStep();
     } else if (step.type === 'survive') {
       this._surviveTimer += dt;
-      if (Game.UI) Game.UI.toast(Math.ceil(step.duration - this._surviveTimer) + 's 남음', 'warn');
+      if (Game.UI) Game.UI.toast(Math.ceil(step.duration - this._surviveTimer) + 's ?⑥', 'warn');
       if (this._surviveTimer >= step.duration) this._advanceStep();
     }
 
@@ -207,3 +207,4 @@ Game.Missions = {
 };
 
 // END OF FILE
+
