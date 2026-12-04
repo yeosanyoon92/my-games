@@ -13,7 +13,7 @@ Explore and play directly in your browser or check out the source code for each 
 6. **[006. Celeste Cyber](./006.%20Celeste%20Cyber)** — Cyber-themed glitch platformer (Glitch Ascent).
 7. **[007. FNF Synthbeat](./007.%20FNF%20Synthbeat)** — Rhythm rhythm-action synthbeat game (Midnight Rumble).
 8. **[008. Short Hike Island](./008.%20Short%20Hike%20Island)** — Peaceful atmospheric exploration game (바람이 머무는 섬).
-9. **[009. Superhot Chrono](./009. Superhot%20Chrono)** — Time-moving-only FPS action game (Chrono Hot).
+9. **[009. Superhot Chrono](./009.%20Superhot%20Chrono)** — Time-moving-only FPS action game (Chrono Hot).
 
 ---
 
