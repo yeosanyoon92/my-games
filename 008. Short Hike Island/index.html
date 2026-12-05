@@ -1,10 +1,10 @@
 ﻿<!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#f4b77a">
-  <title>諛??癒Т????/title>
+  <title>Short Hike Island</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -12,43 +12,43 @@
     <div id="scene"></div>
     <div class="vignette"></div>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="諛??癒Т????>諛??癒Т????<span>ISLAND JOURNAL</span></a>
+      <a class="brand" href="#" aria-label="Short Hike Island">Short Hike Island<span>ISLAND JOURNAL</span></a>
       <div class="top-actions">
-        <button id="map-open" class="glass-button" type="button" aria-label="??吏???">吏??/button>
-        <button id="help-open" class="glass-button help-button" type="button" aria-label="寃 ??留?>? ??留?/button>
-        <button id="quality-toggle" class="glass-button" type="button" aria-label="?留?? ?">SMOOTH</button>
-        <button id="sound-toggle" class="glass-button" type="button" aria-label="?━ 耳">???━ 耳</button>
+        <button id="map-open" class="glass-button" type="button" aria-label="Open Map">MAP</button>
+        <button id="help-open" class="glass-button help-button" type="button" aria-label="Open Help">HELP</button>
+        <button id="quality-toggle" class="glass-button" type="button" aria-label="Quality">SMOOTH</button>
+        <button id="sound-toggle" class="glass-button" type="button" aria-label="Sound">SOUND</button>
       </div>
     </header>
-    <section class="hud" aria-label="? ?">
+    <section class="hud" aria-label="HUD">
       <div class="hud-card feather-card">
         <span class="eyebrow">GOLDEN FEATHERS</span>
-        <div id="feather-count" class="feather-count">??<strong>2</strong> <span>/ 12</span></div>
+        <div id="feather-count" class="feather-count">🪶<strong>2</strong> <span>/ 12</span></div>
         <div id="feather-pips" class="feather-pips"></div>
       </div>
       <div class="hud-card coin-card">
         <span class="eyebrow">COINS  遺??/span>
-        <div class="coin-line">? <strong id="coin-count">0</strong><span> ? <b id="quest-count">0/30</b></span></div>
+        <div class="coin-line">🪙 <strong id="coin-count">0</strong><span> ❗ <b id="quest-count">0/30</b></span></div>
       </div>
       <div class="hud-card objective-card">
         <span class="eyebrow">MAIN JOURNEY</span>
-        <strong id="objective">留ㅼ 遊由???</strong>
-        <span id="region">??  ?Ⅸ ?</span>
+        <strong id="objective">Reach the summit</strong>
+        <span id="region">Region: ?</span>
       </div>
       <div class="hud-card weather-card">
-        <span class="weather-icon">?</span>
-        <div><span class="eyebrow">?ъ ?</span><strong id="clock">08:10</strong></div>
+        <span class="weather-icon">☀️</span>
+        <div><span class="eyebrow">Time</span><strong id="clock">08:10</strong></div>
       </div>
     </section>
-    <section class="route-guide" aria-label="紐⑺ 諛⑺">
-      <div class="route-arrow-wrap"><span id="route-arrow">??/span></div>
+    <section class="route-guide" aria-label="Route Guide">
+      <div class="route-arrow-wrap"><span id="route-arrow">➤</span></div>
       <div class="route-copy">
-        <span class="eyebrow">?ㅼ 紐⑹吏</span>
-        <strong id="route-distance">留ㅼ 遊由? -- m</strong>
-        <small id="route-tip">湲 鍮??諛⑺? 嫄媛 蹂??/small>
+        <span class="eyebrow">Next Goal</span>
+        <strong id="route-distance">Distance to summit: -- m</strong>
+        <small id="route-tip">Follow the trail to reach the next viewpoint.</small>
       </div>
-      <button id="journal-open" type="button" aria-label="? ?? ?">??</button>
-      <button id="help-route" type="button" aria-label="議 ??留?>?</button>
+      <button id="journal-open" type="button" aria-label="Open Journal">JOURNAL</button>
+      <button id="help-route" type="button" aria-label="Open Help">HELP</button>
     </section>
     <div id="fade" class="fade"></div>
     <div id="prompt" class="prompt" aria-live="polite"></div>
